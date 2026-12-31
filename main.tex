@@ -1,0 +1,1251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.13in,textheight=8.62in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reliability of quantum decoupling, convex splitting and recovery},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tD}{\widetilde D}\newcommand{\tQ}{\widetilde Q}
+\newcommand{\tn}{\otimes n}\newcommand{\calT}{\mathcal T}
+\newcommand{\Prob}{\mathbb P}\newcommand{\err}{\mathcal E}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\title{\Large Reliability of quantum decoupling, convex splitting\\and recovery}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{\small 31 December 2026}
+\begin{document}
+\makeatletter\renewcommand{\@fnsymbol}[1]{\ensuremath{\ast}}\makeatother
+\maketitle
+
+\begin{abstract}
+We determine the exponential decay of relative entropy and squared purified distance in random partial-trace decoupling at every discard rate with a growing retained system. Three unitary moments suffice for the mean and four suffice for a typical realization. Both orders are sharp. Below a critical discard rate, however, no unitary does better on this scale than a random one, and second moments suffice there. For a prescribed product target, a random unitary from any exact two-design attains, on the exponential scale, the largest fidelity of any unitary. Its exponent is the strong converse exponent of quantum state merging. A common spectral estimate gives the reliability function of weighted convex splitting, also when the auxiliary state is optimized over an entire block. In the Haar Hayden--Preskill model we obtain a relative asymptotic formula for the optimal recovery error and the error of the Petz decoder. For an interacting spin system this identifies the part of the pressure curve measured by rare failures.
+\end{abstract}
+\section{How much information remains?}\label{intro}
+A random unitary mixes a system $A$ correlated with a reference $E$. One then discards part of $A$. How well does the rest resemble a fresh uniform state independent of $E$? Decoupling of this kind underlies state merging, introduced by Horodecki, Oppenheim and Winter~\cite{HOW}, and the family of protocols of Abeyesinghe, Devetak, Hayden and Winter~\cite{ADHW}. Dupuis, Berta, Wullschleger and Renner~\cite{DBWR} gave a one-shot decoupling theorem, and Dupuis~\cite{Du} gave exponential bounds in terms of R\'enyi entropies. For example, start with the all-zero state on $3n$ qubits, keep $n$ and discard $2n$. The mean relative entropy from uniformity is of order $2^{-n}$. Is this the error in a typical experiment? For a Haar unitary the answer at exponential scale is yes. For a uniform Clifford unitary, with probability tending to one the error is \emph{exactly zero}.
+
+Berta, Cheng and Yao~\cite[Theorem~7 and Section~VII]{BCY} identified the exponent of the mean relative entropy for a Haar unitary up to a critical discard rate and left the rates above it open. They also asked~\cite[Section~I]{BCY} whether the converse below that rate, proved for the Haar average, holds independently of the ensemble. Li and Yao~\cite{LY} had found the reliability function of catalytic decoupling in the corresponding range. A test for exceptionally large eigenvalues can miss the entire error at higher rates. The pure input just considered has only one nonzero eigenvalue, and the scaled eigenvalue in that test is $2^{-n}$. We retain the smaller eigenvalues and compute their quadratic contribution. In a single experiment, with $k$ the discarded dimension, $\sigma$ the product of the uniform state and $\rho_E$, and $\bar\rho$ the state $\rho$ pinched on $E$, the relevant quantity is
+\[
+ R=\Tr\bar\rho\,\min(I,k^{-2}\bar\rho\,\sigma^{-1}),
+\]
+which counts a large eigenvalue in full and a small one quadratically. A cubic moment controls the loss when passing from a square to a square root. A fourth moment determines whether this contribution is typical.
+
+\begin{definition}[Errors and information]\label{def:info}
+Write $\pi_A=I_A/|A|$ for the uniform state, with $|A|$ the dimension. For states $\rho,\sigma$ put
+\[
+ f(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1,\quad
+ P^2=1-f^2,\qquad D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma).
+\]
+For $\alpha>1$ use the sandwiched R\'enyi divergence
+\begin{equation}\label{sand}
+ \tQ_\alpha(\rho\Vert\sigma)=
+ \Tr(\sigma^{(1-\alpha)/(2\alpha)}\rho\,\sigma^{(1-\alpha)/(2\alpha)})^\alpha,
+ \qquad \tD_\alpha=\frac{\log\tQ_\alpha}{\alpha-1}.
+\end{equation}
+We use natural logarithms, restrict inverses to supports and set divergences to infinity if support containment fails. The order-one value is $D$. On separable spaces $D$ denotes the lower-semicontinuous Umegaki extension, including when the two entropy terms separately diverge.
+\end{definition}
+
+\begin{definition}[Random partial trace]\label{def:exp}
+Let $\rho=\rho_{AE}$, $N=|A|\ge2$, $\sigma=\pi_A\otimes\rho_E$. For a factorization $N^n=c_n k_n$ choose a unitary $U:A^n\to C_n\otimes K_n$ with output dimensions $c_n,k_n$. Set
+\[
+ \calT_U(Z)=\Tr_{K_n}(UZU^*),\qquad
+ \omega_U=\calT_U(\rho^{\tn}),\qquad
+ \xi_n=\pi_{C_n}\otimes\rho_E^{\tn}.
+\]
+Maps on $A$ act as the identity on $E$. An exact unitary $t$-design is a probability law reproducing Haar expectations of balanced polynomials through degree $(t,t)$ in the entries and their conjugates.
+\end{definition}
+
+\begin{theorem}[Reliability at all rates]\label{th:reliability}
+Suppose $\rho\ne\sigma$, $c_n\ge2$ eventually and $n^{-1}\log k_n\to r\ge0$. The reference may be any separable Hilbert space. For either error $e_U=D(\omega_U\Vert\xi_n)$ or $P^2(\omega_U,\xi_n)$ put
+\begin{equation}\label{eq:reliability}
+ \err(r)=\sup_{0<s\le1}s\big[2r-\tD_{1+s}(\rho\Vert\sigma)\big].
+\end{equation}
+For every sequence of exact unitary $3$-designs,
+$-n^{-1}\log \E e_U\to\err(r)$. For exact $4$-designs with $c_n\to\infty$,
+$-n^{-1}\log e_U\to\err(r)$ in probability. Both assertions remain true after taking the infimum over targets $\pi_{C_n}\otimes\eta_{E^n}$ separately for each $U$.
+\end{theorem}
+
+Here $-\log 0=+\infty$. The excluded uniform product input and a one-dimensional retained system give zero error identically. For a pure input without a reference the answer is $(2r-\log N)_+$. The formula concerns random ensembles, and at high rates a specially adapted unitary can do better. Below the critical rate $r_{\rm c}=\frac12\frac{d}{ds}[s\tD_{1+s}(\rho\Vert\sigma)]_{s=1}$ of~\cite[Theorem~7]{BCY} no unitary improves the exponent. Theorem~\ref{th:every} shows that for $r<r_{\rm c}$ the infimum of the error over all unitaries still has exponent $\err(r)$, and that exact $2$-designs attain it. This answers the question of Berta, Cheng and Yao. For the relative entropy their own one-shot converse~\cite[Theorem~5]{BCY} already contains the answer: it is stated for the Haar mean, but its proof bounds the error of each unitary before the average is taken. The bound on the exponent also follows from their converse for state merging. Lemma~\ref{lem:heavy} is a form of the same test with smaller constants, which also controls the purified distance. The eigenvalues too large to be spread over the retained system give a lower bound for each unitary separately, and below $r_{\rm c}$ its exponent is already $\err(r)$.
+
+The mean upper bound uses the trace inequality of Cheng, Gao, Hirche, Huang and Liu~\cite{CGHHL} in the form of~\cite[Lemma~17]{BCY}. Cheng, Gao, Li and Qiu~\cite[Theorem~26]{CGLQ} determined the exponents for trace distance at all rates; they differ from~\eqref{eq:reliability}. Shteyner, Gangwar and Gour~\cite[Theorem~1 and Section~V.2]{SGG} give exact quadratic identities and bounds for purified distance. Our lower bound retains the part of the quadratic identity that survives saturation. Theorem~\ref{th:design} shows why a second moment alone cannot settle this issue. For separable references Yamasaki~\cite{Yam} proved one-shot achievability bounds, and Theorem~\ref{th:reliability} gives matching upper and lower bounds on the exponent there.
+
+We treat three further problems. For the fidelity to the prescribed target, the exponent is that of state merging with a prescribed entanglement rate, determined by Berta, Cheng, Rubboli and Tomamichel~\cite[Theorem~3.1]{BCRT} for one-way protocols with measurement and classical communication. Theorem~\ref{thm:strong} shows that a random unitary and a partial trace already attain it. In convex splitting, introduced by Anshu, Devabathini and Jain~\cite{ADJ}, a correlated state is hidden at a random position, and Theorem~\ref{th:split} determines the reliability function. Li and Li~\cite[Section~VIII]{LL} determined the strong converse exponent and asked for this function in purified distance. For a quantum diary, Theorem~\ref{th:hp} gives the leading error of recovery including its coefficient, where the earlier comparison~\cite{ShP} concerns the order of the success probability. Finally Corollary~\ref{cor:direct} identifies a common pressure formula for two experiments on interacting spins.
+
+\section{A spectral estimate for a single experiment}\label{sec:one}
+Temporarily take finite dimensions $N=ck$, $c\ge2$, suppressing $n$. Write $\rho_E=\sum_i q_i P_i$ on its support, $m_i=\Tr P_i$, $p_i=q_i m_i$. Pinching means replacing a matrix by its diagonal blocks. We omit identity factors in projections.
+\begin{definition}[Clipped spectral mass]\label{def:clip}
+Let $\bar\rho=\sum_i P_i\rho P_i$, $\theta_i=P_i\rho P_i/p_i$ and $L_i=cm_i/k$. Define
+\begin{equation}\label{clip}
+ R=\sum_i p_i\Tr\theta_i\min(I,L_i\theta_i)
+   =\Tr\bar\rho\min(I,k^{-2}\bar\rho\sigma^{-1}).
+\end{equation}
+The minimum acts by spectral calculus. Each $\theta_i$ has uniform reference marginal on its block.
+\end{definition}
+
+\begin{proposition}\label{one}
+There are absolute constants $a,b>0$. If $N\ge4$ and $R\ge4/k^2$, then for any exact $3$-design
+$\E P^2(\omega_U,\xi)\ge a R$.
+For an exact $4$-design and $0<t<1$,
+\begin{equation}\label{typ}
+ \Prob\{P^2(\omega_U,\xi)< a t R\}\le b(t+c^{-2}+N^{-1}).
+\end{equation}
+For any exact $2$-design without the restriction on $R$,
+\begin{equation}\label{upper}
+ \E D(\omega_U\Vert\xi)\le
+ \Tr\rho[\log(\sigma+k^{-2}\rho)-\log\sigma]
+ \le G_s k^{-2s}\tQ_{1+s}(\rho\Vert\sigma),\qquad 0<s\le1 ,
+\end{equation}
+where $G_s=\sup_{x>0}x^{-s}\log(1+x)$.
+\end{proposition}
+\begin{proof}[Proof of the upper bound in Proposition~\ref{one}]
+The trace-preserving conditional expectation
+$\mathcal P_U Z=U^*(\calT_U(Z)\otimes\pi_K)U$
+satisfies
+\[
+ D(\omega_U\Vert\xi)=\Tr\rho(\log\mathcal P_U\rho-\log\sigma).
+\]
+Indeed $\log\mathcal P_U\rho$ on its support belongs to the range algebra. One may regularize both logarithms by adding $\epsilon I$ and take the limit. On matrices on $A$, the averaged projection fixes scalars and acts on traceless matrices by $(c^2-1)/(N^2-1)$, by unitary invariance and its trace $c^2$ as a linear map. Only two moments enter. Hence $\E\mathcal P_U\rho\le\sigma+k^{-2}\rho$. Operator concavity and monotonicity of the logarithm give the first inequality. The second is the trace inequality of Cheng et al.~\cite{CGHHL}, in the form of~\cite[Lemma~17]{BCY}, applied to $k^{-2}\rho,\sigma$.
+\end{proof}
+\subsection{Three low moments}
+Consider one block of reference dimension $m$. Set $L=cm/k$. Let $B\ge0$ satisfy $B_E=\Tr_A B\le I/m$ and $B\le4I/L$. Define
+\begin{equation}\label{eq:momentdefs}
+ h=B-\pi_A\otimes B_E,\quad X=cm\,\calT_U(B),\quad
+ Y=cm\,\calT_U(h)=X-I_C\otimes mB_E,\qquad \tau=\Tr/(cm).
+\end{equation}
+
+\begin{lemma}\label{lem:mom}
+With $V=L\Tr h^2$ and $\gamma_c=(1-c^{-2})/(1-N^{-2})$, Haar moments for $N\ge4$ satisfy
+\[
+ \E\tau Y^2=\gamma_c V,\qquad
+ \E\tau (X+I)Y^2\le C V,\qquad
+ \operatorname{Var}(\tau Y^2)\le C(c^{-2}+N^{-1})V^2 .
+\]
+These statements need, respectively, two, three and four moments. Here and below $C$ in inequalities denotes an absolute constant.
+\end{lemma}
+\begin{proof}
+For a traceless Hermitian $Q$ on $A$ with $\Tr Q^2=1$ write $g_Q=\Tr(\calT_U Q)^2$. The averaged projection just used gives $\E g_Q=k(c^2-1)/(N^2-1)$. Expand $h=\sum_j Q_j\otimes F_j$ in an orthonormal Hermitian matrix basis on $E$. Then every $Q_j$ is traceless and $\tau Y^2=cm\sum_j\Tr(\calT_U Q_j)^2$. This proves the first identity.
+
+For a permutation $\pi$ of $p$ letters let $\#\pi$ be its number of cycles and $|\pi|=p-\#\pi$. Use permutation operators $W_\pi$ with $W_\pi(\bigotimes_j v_j)=\bigotimes_j v_{\pi^{-1}(j)}$. The Haar integral~\cite{CS} for $\E\Tr[(W_\gamma^C\otimes W_\gamma^E)^*(\calT_U h)^{\otimes p}]$ is the sum of
+\begin{equation}\label{eq:wg}
+ c^{\#(\gamma^{-1}\alpha)}k^{\#\alpha}
+ \operatorname{Wg}_N(\alpha^{-1}\pi)\,
+ \Tr[(W_{\pi}^{A}\otimes W_\gamma^{E})^*h^{\otimes p}]
+ \qquad(\alpha,\pi\in S_p).
+\end{equation}
+Indeed the twirl on $A$ projects onto its permutation operators with coefficients given by the inverse Gram matrix. Contracting on $C$ and tracing on $K$ gives the two powers. The Gram entries are $N^{\#(\alpha^{-1}\pi)}$. Factoring out $N^p$ and expanding the inverse for large $N$ gives
+$|\operatorname{Wg}_N(\delta)|\le C N^{-p-|\delta|}$
+and $\operatorname{Wg}_N(1)=N^{-p}(1+O(N^{-2}))$ by the triangle inequality for $|\cdot|$. Increase $C$ for the remaining $N\ge4$ and $p\le4$.
+
+For $p=3$, $\gamma=(123)$, multiply the sum by $(cm)^2$ to obtain $\E\tau Y^3$. A fixed point of $\pi$ gives zero since $\Tr_A h=0$. Before this multiplier the absolute coefficient summed over $\alpha$ is at most
+$C c^{-|\gamma^{-1}\pi|} k^{-|\pi|}$.
+For $\pi=\gamma$ the contraction is $\Tr h^3$ and its absolute value is at most $5\Tr h^2/L$. For $\pi=\gamma^{-1}$ it is the trace of the cube of the partial transpose $h^{\Gamma_A}$, by reversing the three $A$ indices. Its absolute value is at most $2\Tr h^2/m$. Indeed the maps $Z\mapsto \Tr(Z)I\pm Z^{\mathsf T}$ are completely positive since their Choi matrices are $I\pm W_{(12)}$. Apply this to $B$ and use invariance of the Hilbert--Schmidt norm under partial transpose. Consequently
+\[
+ |\E\tau Y^3|\le C(cm)^2\left(\frac{1}{k^2 L}+\frac{1}{c^2 k^2m}\right)\Tr h^2\le C V .
+\]
+Since $0\le X-Y\le I$, the second assertion follows.
+
+For $\E g_Q^2$ use $p=4$, $\gamma=(12)(34)$, $h=Q$ with trivial reference in~\eqref{eq:wg}. The input contraction vanishes for fixed points and otherwise has absolute value at most one. After multiplying by $k^2$ each term is bounded by
+\[
+ C c^{-|\gamma^{-1}\alpha|-|\alpha^{-1}\pi|}
+   k^{2-|\alpha|-|\alpha^{-1}\pi|}.
+\]
+The term $\alpha=\pi=\gamma$ is $1+O(N^{-2})$. For any other double transposition $\pi$ the exponent of $c$ is at most $-2$, also true for $\pi=\gamma$ and $\alpha\ne\gamma$. For a four-cycle the bound is $C/(ck)$. Subtracting $(k\E g_Q)^2$ proves the variance estimate for a single direction. The triangle inequality for centered $L^2$ norms gives the assertion after summing over $j$. It also gives the same bound with $V$ replaced by $\sum_i p_i V_i$ for a weighted sum of block statistics using the same unitary.
+\end{proof}
+
+One part of the lower bounds uses no average over $U$. In each block split $\theta_i=B_i+H_i$ at eigenvalue $4/L_i$, with $H_i$ the part above the cut, and let
+\begin{equation}\label{eq:heavy}
+ h_*=\sum_i p_i\Tr H_i=\Tr\bar\rho\,\mathbf 1_{(4k^2,\infty)}(\bar\rho\,\sigma^{-1})
+\end{equation}
+be the mass of the large eigenvalues. Put $Z_i=cm_i\calT_U(\theta_i)$, let $\tau_i$ be the normalized trace on the $i$th block of $CE$, write $\langle M\rangle=\sum_i p_i\tau_i M_i$ and set $d_Z^2=\langle(\sqrt Z-I)^2\rangle$.
+
+\begin{lemma}\label{lem:heavy}
+Every unitary $U:A\to C\otimes K$ with $\dim C=c$ and $\dim K=k$ satisfies
+\[
+ d_Z^2\ge\frac{h_*}4,\qquad P^2(\omega_U,\xi)\ge\frac{h_*}8,\qquad D(\omega_U\Vert\xi)\ge\frac{h_*}4 .
+\]
+\end{lemma}
+\begin{proof}
+The support of $\calT_U(H_i)$ has rank at most $k\operatorname{rank}H_i$, hence normalized dimension at most $\Tr H_i/4$. Restricting $\sqrt{Z_i}-I$ to that support on the left and using the reverse triangle inequality for the Hilbert--Schmidt norm gives $d_Z^2\ge h_*/4$. Pinching the output on $E$ can only increase the fidelity $f=f(\omega_U,\xi)$, and the block probabilities on both sides are $p_i$. Since $\tau_iZ_i=1$, this gives $f\le\langle\sqrt Z\rangle=1-d_Z^2/2$. Finally $P^2\ge1-f$ and $D\ge-2\log f\ge2(1-f)$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Proposition~\ref{one}]
+Use~\eqref{eq:momentdefs} for the light part $B_i$, with subscript $i$ throughout, and write
+\[
+ V_*=\sum_i p_i L_i\Tr h_i^2,\qquad d_X^2=\langle(\sqrt X-I)^2\rangle .
+\]
+The proof of Lemma~\ref{lem:heavy} gives $P^2\ge d_Z^2/2$ and $d_Z^2\ge h_*/4$. On the other hand $\sqrt Z\ge\sqrt X$ gives $\langle(\sqrt Z-\sqrt X)^2\rangle\le\langle Z-X\rangle=h_*$. In particular
+\begin{equation}\label{tri}
+ d_X\le d_Z+\sqrt{h_*}\le3d_Z .
+\end{equation}
+If $h_*\ge R/4$ we are done. Otherwise
+\[
+ V_*=\sum_i p_i L_i\left(\Tr B_i^2-\frac{\Tr (B_{i,E})^2}N\right)
+ \ge R-h_*-k^{-2}\ge R/2 .
+\]
+Because $\Tr_C Y_i=0$, we have
+\[
+ \langle Y^2\rangle=\langle(X-I)Y\rangle
+ \le d_X\,\big(2\langle(X+I)Y^2\rangle\big)^{1/2}.
+\]
+This is Cauchy--Schwarz after factoring $X-I$ through $\sqrt X-I$. It needs no commutativity of $X$ with $Y$. Taking expectations and applying Cauchy--Schwarz once more gives $\E d_X^2\ge C^{-1} V_*$ by Lemma~\ref{lem:mom}. For the probability bound the same lemma and Chebyshev's inequality give $\langle Y^2\rangle\ge V_*/2$ outside an event of probability at most $C(c^{-2}+N^{-1})$. Markov's inequality gives $\langle(X+I)Y^2\rangle\le CV_*/t$ outside a further event of probability at most $t$. Apply~\eqref{tri}.
+\end{proof}
+
+\section{Tensor powers and the number of moments}\label{sec:rates}
+\begin{lemma}[Exponential tilting]\label{tilt}
+Let $Z_n$ be real and suppose $\Lambda_n(s)=n^{-1}\log\E e^{ns Z_n}\to\Lambda(s)$ for $s>0$, where $\Lambda$ is continuously differentiable on $(0,\infty)$ and extends continuously to $\Lambda(0)=0$ with finite right derivative. Then
+\begin{equation}\label{tilteq}
+ \lim_n n^{-1}\log\E\min(1,e^{n Z_n})=\min_{0\le s\le1}\Lambda(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper bound follows by raising $e^{nZ_n}$ to any power between zero and one. Under the change of probability with density $\exp(n s Z_n-n\Lambda_n(s))$ at fixed $s>0$, $Z_n$ converges in probability to $v=\Lambda'(s)$. Indeed apply the exponential Markov bound on each side with parameters $s\pm\delta$ and let $\delta$ be small. Restricting to $|Z_n-v|<\epsilon$ and changing back gives the lower limit at least $\Lambda(s)+\min(0,v)-sv$ after $\epsilon\downarrow0$. At an interior minimum $v=0$, and at a minimum at one $v\le0$. For a minimum at zero take $s\downarrow0$ and use convexity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:reliability}]
+For $r=0$ first compress the reference to any fixed finite nontrivial approximation, as described below. For this finite input the chain rule and $-\log k_n\le H(K_n|C_n E^n)\le\log k_n$ give $D(\omega_U\Vert\xi_n)\ge nD(\rho\Vert\sigma)-2\log k_n$. Here $H$ is von Neumann entropy and conditional entropy is its difference on the joint system and the conditioning system. Thus $H(\xi_n)-H(\omega_U)$ grows at least linearly uniformly in $U$. The entropy continuity bound $|H(\omega_U)-H(\xi_n)|\le \delta\log(c_n|E|^n)+\log 2$ for half trace distance $\delta$~\cite{Watrous} forces $P\ge\delta$ bounded away from zero. Relative entropy is at most $2n\log N$ by data processing and $\rho\le N^2\sigma$. This proves the zero exponent. Now let $r>0$ and first suppose $E$ finite. Pinch $\rho^{\tn}$ on the eigenspaces of $\rho_E^{\tn}$ to get $\bar\rho_n$. There are at most $(n+1)^{|E|}$ projections. In a common eigenbasis of $\bar\rho_n,\sigma^{\tn}$, sample a coordinate with probability its eigenvalue $\lambda$ under $\bar\rho_n$, and call its other eigenvalue $\mu$. Set $Z_n=n^{-1}\log(\lambda/(\mu k_n^2))$. Then $R_n$ of~\eqref{clip} equals the expectation in~\eqref{tilteq}. We have
+\[
+ \Lambda(s)=\log\tQ_{1+s}(\rho\Vert\sigma)-2rs.
+\]
+Indeed pinching with $v$ projections contracts the Schatten $(1+s)$-norm of the sandwiched matrix in~\eqref{sand}, and decreases it by at most a factor $v$ since any positive matrix is bounded above by $v$ times its pinching. The latter follows by Cauchy--Schwarz on the block vectors. The unpinched trace power is multiplicative. Differentiability follows by finite-dimensional calculus on the nonzero spectrum, of fixed rank. At zero the derivative is $D(\rho\Vert\sigma)-2r$. 
+
+By monotonicity in the order~\cite{HT}, $\Lambda(s)\ge s(D(\rho\Vert\sigma)-2r)$. Thus $\min_{[0,1]}\Lambda>-2r$, because $D(\rho\Vert\sigma)>0$ and $r>0$. Lemma~\ref{tilt} gives $R_n=\exp(-n\err(r)+o(n))$, so the hypothesis $R_n\ge4/k_n^2$ holds eventually. Apply Proposition~\ref{one} and $D\ge-2\log f\ge P^2$~\cite{HT}. For the typical upper bound on the error use Markov's inequality with an arbitrarily small exponential slack in~\eqref{upper}. For the lower bound take $t=1/n$ in~\eqref{typ}.
+
+For a separable reference, compress $E$ to the first $j$ eigenvectors of $\rho_E$ and send the remaining mass to one orthogonal flag. Write $\rho_j,\sigma_j$ for the compressed pair. These approximations are nested under channels and converge in trace norm after embedding. For $1<\alpha\le2$,
+$\tQ_\alpha(\rho_j\Vert\sigma_j)\uparrow\tQ_\alpha(\rho\Vert\sigma)$.
+To see this, pinching in a basis of $A$ gives $\rho\le N^2\sigma$. Write $\rho=\sigma^{1/2}M\sigma^{1/2}$ with $0\le M\le N^2 I$. The retained sandwiched matrix is the finite compression of $\sigma^{1/(2\alpha)}M\sigma^{1/(2\alpha)}$, converging in Schatten $\alpha$-norm by finite-rank approximation. The flag contributes at most $N^{2\alpha}$ times its mass. Monotonicity follows by data processing between consecutive compressions. This argument uses only the marginal spectrum and does not require finite entropy.
+
+For fixed $n$ apply~\eqref{upper} to $n$ copies of each compression and pass to the limit by lower semicontinuity of relative entropy and Fatou's lemma. For the converse, every nontrivial compression gives a lower bound on the error by data processing. The corresponding continuous functions $\Lambda_j$ increase pointwise on $[0,1]$ to $\Lambda$ with value zero at zero. Their minima converge to the infimum of $\Lambda$ by nested compact sublevel sets. The endpoint zero does not affect the supremum in~\eqref{eq:reliability}, since $\rho\le N^2\sigma$ bounds the divergences. This proves the two limits.
+
+Finally, the relative entropy chain rule adds exactly $D(\rho_E^{\tn}\Vert\eta)$ for an alternative target. For purified distance the triangle inequality and contraction under marginalization give $P(\omega_U,\xi_n)\le2P(\omega_U,\pi_{C_n}\otimes\eta)$. The comparison for $P$ follows on separable spaces also by finite approximation. For $D$ the same lower bound follows by compression and lower semicontinuity, with equality attained at the true marginal. If $\sum_n c_n^{-2}<\infty$, the typical statement strengthens to almost sure convergence for any joint realization. Take $t=n^{-2}$ in~\eqref{typ} and use Borel--Cantelli for countably many compressions and positive rational slacks. 
+\end{proof}
+\begin{theorem}[Sharpness of the design orders]\label{th:design}
+There exist exact $2$-designs for which the mean exponent in Theorem~\ref{th:reliability} fails, and exact $3$-designs for which the typical exponent fails. Both examples have the same pure input and no reference.
+\end{theorem}
+\begin{proof}
+Take $c=2^n$, $k=4^n$ and the input of the opening example. For Haar measure the mean purity on $C$ is $(c+k)/(ck+1)$, by tracing the normalized symmetric projection on two copies against the swap on $C$. Thus $\E D\le c\,\E\Tr\omega_U^2-1=(c^2-1)/(ck+1)$. Together with Proposition~\ref{one} for $R=c/k$ this proves the asserted order of the mean for Haar and for $3$-designs.
+
+For the first construction draw the first column on the local unitary orbit of a product vector with probability $(c+1)/(ck+1)$ and otherwise on the orbit of a maximally entangled vector of Schmidt rank $c$. Use independent Haar unitaries on each factor. The mean purity is exactly the Haar value. The second tensor moment of the column projector belongs to the span of the identity and swap on each factor by local invariance. Pairings with the four basis operators are fixed by normalization and mean purity, so this moment agrees with Haar. Complete the column by a uniform orthonormal frame in its orthogonal complement. To check the full second moment, independent column phases kill unmatched indices. With one matched complementary column its conditional first projector moment is $(I-P)/(ck-1)$ for first projector $P$. With two, the frame twirl is a linear combination of $(I-P)^{\otimes2}$ and its product with the swap, with coefficients depending only on dimension and column indices. This follows by inserting an isometry onto the complement into the two-copy Haar formula. Thus only the first two moments of $P$ enter. The resulting exact $2$-design has mean relative entropy $(c+1)\log c/(ck+1)$ and mean squared purified distance $(c+1)(1-1/c)/(ck+1)$, both of exponent $\log 4$ in place of $\log 2$.
+
+For the second construction take the multiqubit Clifford group~\cite{Zhu}. It is an exact $3$-design. The input projector is the average of the $2^{3n}$ tensor products of identities and Pauli $Z$ matrices. After Clifford conjugation these are distinct signed Pauli matrices orthogonal in trace. The reduced state is uniform unless a nonidentity term survives the trace. In the latter case $c\Tr\omega_U^2-1\ge1$ by orthogonality. Its expectation tends to zero by the same purity calculation. Thus the probability of exactly uniform output tends to one.
+\end{proof}
+
+\subsection{No unitary does better below the critical rate}\label{sec:every}
+Berta, Cheng and Yao~\cite[Theorem~7]{BCY} found the exponent of the Haar mean of the relative entropy up to a critical rate, and asked whether the converse there can be freed from the Haar ensemble~\cite[Section~I]{BCY}. Apart from a case at the critical rate itself it can, because the bound of Lemma~\ref{lem:heavy} involves no average, and neither does the proof of~\cite[Theorem~5]{BCY}. In our notation the critical rate is
+\begin{equation}\label{eq:rc}
+ r_{\rm c}=\frac12\,\frac{d}{ds}\Big[s\tD_{1+s}(\rho\Vert\sigma)\Big]_{s=1},
+\end{equation}
+the left derivative being meant when $E$ is infinite dimensional. The rates $r\le r_{\rm c}$ are those at which the supremum of $s(2r-\tD_{1+s}(\rho\Vert\sigma))$ over all $s\ge0$ is already attained on $[0,1]$. Let $D_{\max}(\rho\Vert\sigma)=\lim_{\alpha\to\infty}\tD_\alpha(\rho\Vert\sigma)$.
+
+\begin{theorem}[Every unitary]\label{th:every}
+Suppose $\rho\ne\sigma$ and $n^{-1}\log k_n\to r\ge0$. Let $e_U$ be $D(\omega_U\Vert\xi_n)$ or $P^2(\omega_U,\xi_n)$, and take infima over all unitaries $U:A^n\to C_n\otimes K_n$.
+\begin{enumerate}
+\item If $r<r_{\rm c}$, then $-n^{-1}\log\inf_Ue_U\to\err(r)$.
+\item If $E$ is finite dimensional and $\tD_{1+s}(\rho\Vert\sigma)$ is not constant in $s>0$, the same limit holds at $r=r_{\rm c}$.
+\item If $E$ is finite dimensional and $2r<D_{\max}(\rho\Vert\sigma)$, then
+\begin{equation}\label{eq:every-upper}
+ \limsup_{n\to\infty}-\frac1n\log\inf_Ue_U\le\sup_{s\ge0}s\big[2r-\tD_{1+s}(\rho\Vert\sigma)\big].
+\end{equation}
+\end{enumerate}
+The three statements remain true if the target is optimized separately for each $U$. Under the hypotheses of the first or second statement, every sequence of exact unitary $2$-designs satisfies $-n^{-1}\log\E e_U\to\err(r)$ and $-n^{-1}\log e_U\to\err(r)$ in probability.
+\end{theorem}
+\begin{proof}
+For exact $2$-designs,~\eqref{upper}, extended to separable $E$ as in the proof of Theorem~\ref{th:reliability}, and $P^2\le D$ give $\liminf -n^{-1}\log\E e_U\ge\err(r)$. Markov's inequality gives the corresponding typical bound, and $\inf_Ue_U\le\E e_U$. It remains to bound the exponent of $\inf_Ue_U$ from above.
+
+Let $E$ be finite dimensional, let $Z_n$ and $\Lambda(s)=s(\tD_{1+s}(\rho\Vert\sigma)-2r)$ be as in the proof of Theorem~\ref{th:reliability}, and let $h_n$ be the mass~\eqref{eq:heavy} for $n$ copies. Then $h_n=\Prob\{Z_n>n^{-1}\log4\}$, and Lemma~\ref{lem:heavy} gives $\inf_Ue_U\ge h_n/8$. The function $\Lambda$ is convex and differentiable, $\Lambda(0)=0$, and $\Lambda(s)/s\to D_{\max}(\rho\Vert\sigma)-2r$ as $s\to\infty$. When this limit is positive, $\Lambda'(s)>0$ for large $s$. Take any $s>0$ with $v=\Lambda'(s)>0$. Under the tilted probability in the proof of Lemma~\ref{tilt}, $Z_n$ converges to $v$, and changing back gives
+\[
+ \liminf_{n\to\infty}n^{-1}\log h_n\ge\Lambda(s)-sv .
+\]
+Let $s$ decrease to $s_0=\inf\{s>0:\Lambda'(s)>0\}$. The right side tends to $\Lambda(s_0)$, which is the minimum of $\Lambda$ on $[0,\infty)$. This proves~\eqref{eq:every-upper}.
+
+If $r<r_{\rm c}$, then $\Lambda'(1)=2(r_{\rm c}-r)>0$. Hence $2r<D_{\max}(\rho\Vert\sigma)$, the minimum is attained on $[0,1]$, and the right side of~\eqref{eq:every-upper} is $\err(r)$. At $r=r_{\rm c}$ we have $\Lambda'(1)=0$. The function $s\tD_{1+s}(\rho\Vert\sigma)$ is convex, tends to zero at $0$ and is real analytic on $(0,\infty)$, since the sandwiched matrix in~\eqref{sand} is analytic in $s$ and has constant rank. If $\tD_{1+s}$ is not constant, this function is not affine, hence strictly convex, and $\Lambda'(s)>0$ for $s>1$. Again $2r<D_{\max}(\rho\Vert\sigma)$, and the minimum is attained at $1$.
+
+For separable $E$ and $r<r_{\rm c}$, use the compressions $\rho_j,\sigma_j$ from the proof of Theorem~\ref{th:reliability} and their functions $\Lambda_j$, which increase to $\Lambda$ on $[0,1]$. Some $\delta>0$ has $\Lambda(1)>\Lambda(1-\delta)$. Hence for large $j$ we have $\Lambda_j(1)>\Lambda_j(1-\delta)$, so that $r$ lies below the critical rate of $\rho_j$. Data processing on $E$ gives $e_U(\rho)\ge e_U(\rho_j)$ for every $U$. The finite dimensional case bounds the upper limit of the exponent by $-\min_{[0,1]}\Lambda_j$, and this tends to $\err(r)$ as $j\to\infty$. The optimized targets are treated as at the end of the proof of Theorem~\ref{th:reliability}. The statements on $2$-designs follow since every error is at least the infimum.
+\end{proof}
+
+The inequality~\eqref{eq:every-upper} can also be obtained from the converse for state merging in~\cite[Eqs.~(73)--(76)]{BCY}: apply $U$, teleport $K_n$ and let the receiver apply the isometry given by Uhlmann's theorem. Lemma~\ref{lem:heavy} gives it directly, at each blocklength and without smoothing. For $D$ it also follows from the proofs of~\cite[Theorem~5 and Corollary~6]{BCY}, which do not use the average.
+
+The condition in the second statement cannot be dropped. For a pure input without reference, $\tD_{1+s}(\rho\Vert\sigma)=\log N$ for every $s$, so $r_{\rm c}=(\log N)/2$ and $\err(r_{\rm c})=0$. Yet for $N=4$ and $c_n=k_n=2^n$ some unitary takes the input to a maximally entangled vector of $C_n\otimes K_n$, and the error vanishes. The rate $r=\log4$ with $N=8$ in the proof of Theorem~\ref{th:design} lies above $r_{\rm c}=(\log8)/2$.
+
+\section{The exponent of the fidelity}\label{sec:strong}
+
+We next ask how quickly the fidelity itself can vanish. In this section
+$E$ is finite dimensional and is restricted to the support of $\rho_E$.
+Write $N=\dim A$, let $c_n k_n=N^n$ and assume
+$n^{-1}\log k_n\to r$. Set $q=\log N-2r$. The target on $C_nE^n$
+is always $\pi_{C_n}\otimes\rho_E^{\otimes n}$, with $\pi_{C_n}=I/c_n$.
+For a unitary $U:A^n\to C_n\otimes K_n$, write $T_U$ for conjugation
+by $U$ followed by the partial trace over $K_n$, leaving $E^n$ unchanged.
+Let $f_n(U)$ be the root fidelity of $T_U(\rho^{\otimes n})$ with this target.
+
+\begin{definition}\label{def:strong}
+With identities on $A$ understood, put
+$Z=\rho_E^{1/2}\rho_{AE}\rho_E^{1/2}$. For $0\le u\le1$ set
+$\alpha=1/(1+u)$, $a=1-u$, and define
+\begin{equation}\label{eq:club}
+ B(u)=\inf_{\sigma>0,\ \Tr\sigma=1}
+ \|\sigma^{-a/2}\sqrt Z\|_{2\alpha},
+ \qquad
+ J(q)=\max_{0\le u\le1}\{u q-2\log B(u)\}.
+\end{equation}
+Here $\sigma$ is a state on $E$ and the Schatten norms use ordinary trace.
+\end{definition}
+
+For $0<u\le1$ the quantity $2\log B(u)/u$ is the club-sandwiched
+conditional entropy of Rubboli, Goodarzi and Tomamichel
+\cite[Definition~2.2]{RGT} with parameters $z=\alpha$ and
+$\lambda=(1-2\alpha)/(1-\alpha)$. Indeed
+$\lambda(1-\alpha)/\alpha=-a$ and
+$(1-\lambda)(1-\alpha)/\alpha=1$. One can replace $\sqrt Z$ on the
+right of the norm by $\rho_E^{1/2}\sqrt{\rho_{AE}}$ since their products
+with their adjoints agree.
+
+The function $J$ is known from state merging. Berta, Cheng, Rubboli and
+Tomamichel~\cite[Theorem~3.1 and Eq.~(40)]{BCRT} proved that it is the
+strong converse exponent, for the squared fidelity, of one-way merging
+with measurements and classical communication at net entanglement
+distillation rate $q$, with $E$ as the reference. Applying $U$ and then
+teleporting $K_n$ is such a protocol, and Uhlmann's theorem turns its
+fidelity into $f_n(U)$. Their converse therefore bounds
+$\max_Uf_n(U)^2$, and Lemma~\ref{lem:club} gives a direct proof of
+this bound. Theorem~\ref{thm:strong} shows that the exponent is attained
+by a random unitary from any exact two-design, with no measurement.
+The retained state matters here. When it is optimized instead of being
+uniform, one obtains the decoupling exponents of Yao~\cite[Theorem~5]{YaoSC},
+Li and Li~\cite{LL} and Singh and Wilde~\cite[Corollary~7.4]{SW}. Li and
+Yao~\cite{LYsc} had earlier found the strong converse exponent, as a
+regularized quantity, when the reference state in the product is optimized
+as well. For state merging and splitting see also George, Berta and
+Tomamichel~\cite{GBT}. For a trivial reference these decoupling exponents
+vanish, whereas
+$J(q)=\max_{0\le u\le1}u\big(q-H_{1/(1+u)}(\rho_A)\big)$ with
+$H_\alpha$ the R\'enyi entropy. Cheng, Gao, Li and
+Qiu~\cite[Theorem~26]{CGLQ} determine the exponents for the trace
+distance in the Haar experiment.
+
+\begin{theorem}[Fidelity to the prescribed product]\label{thm:strong}
+Suppose the distribution of $U$ at each $n$ is an exact unitary
+$2$-design. Then
+\[
+ -\frac1n\log f_n(U)\ \longrightarrow\ \frac{J(q)}2
+ \quad\text{in probability},\qquad
+ \lim_{n\to\infty}-\frac1n\log \E f_n(U)^p=\frac p2 J(q)
+ \quad(p>0).
+\]
+The same exponent $pJ(q)/2$ holds for $\max_U f_n(U)^p$, with the
+maximum over all unitaries. In particular $J(q)$ is the exponent
+of the squared fidelity.
+\end{theorem}
+
+For a trivial reference, $2\log B(u)/u$ reduces to the R\'enyi entropy
+of order $1/(1+u)$. A pure input in that case gives $J(q)=\max(q,0)$.
+The rank obstruction is already exact on the exponential scale.
+
+\begin{lemma}\label{lem:club}
+The quantity $B(u)$ is continuous and multiplicative under tensor products.
+For every $U$ and every $u\in[0,1]$,
+\begin{equation}\label{eq:fixed-upper}
+ f_n(U)\le (k_n/c_n)^{u/2} B(u)^n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplicativity for $0<u<1$ is the additivity theorem
+\cite[Theorem~4.1]{RGT}. We give the argument on the parameter curve
+used here. Write $X=\sqrt Z$ and $M=X^*\sigma^{-a}X$. When $a>0$
+the minimum of $\Tr M^\alpha$ is interior since
+$\Tr M=\Tr(\sigma^{-a}\rho_E^2)$ diverges at the boundary and
+$\Tr M^\alpha\ge(\Tr M)^\alpha$. This holds locally uniformly in $u<1$,
+giving continuity there. For $u=1$ the norm is independent of $\sigma$.
+The lower bound $B(u)\ge\|X\|_{2\alpha}$ and the trial state
+$\sigma=I/\dim E$ give continuity at that endpoint.
+At $u=0$, Cauchy--Schwarz gives
+$\Tr(\sigma^{-1}\rho_E^2)\ge(\Tr\rho_E)^2$, with equality at $\rho_E$.
+Thus $B(0)=1$.
+
+For $0<u<1$, convexity in $\sigma$ follows by integrating
+\[
+ \Tr M(M+tI)^{-1}
+ =\Tr XX^*(XX^*+t\,I_A\otimes\sigma^a)^{-1}
+ \qquad(t>0)
+\]
+against $(\sin\pi\alpha/\pi)t^{\alpha-1}\,dt$. The power $a$ is
+operator concave and inversion is operator convex and order reversing.
+For the first variation set $G=\Tr_A(XM^{\alpha-1}X^*)$, taking powers
+on the fixed support of $M$. The derivative in a direction $H$ is
+$\alpha\Tr G\,D(\sigma^{-a})[H]$. In an eigenbasis of $\sigma$ the
+derivative of the power multiplies each entry by its divided difference,
+using $-a x^{-a-1}$ at equal eigenvalues. These multipliers are nonzero.
+Stationarity for traceless Hermitian $H$ is therefore equivalent to
+$G$ being proportional to $\sigma^{1+a}$. This condition is preserved
+by tensor products and convexity makes it sufficient. The endpoint
+claims follow by continuity.
+
+For the bound, abbreviate $c=c_n$, $k=k_n$ and take any strictly positive
+state $\sigma$ on $E^n$. Put $W=(I\otimes\sigma^{-a/2})\sqrt{Z^{\otimes n}}$.
+Let $V_j$ be the $k$ row blocks of $(U\otimes I)W$ indexed by a basis
+of $K_n$ and let $V=[V_1\ \cdots\ V_k]$ be their horizontal concatenation.
+The definition of fidelity and H\"older's inequality give
+\[
+ f_n(U)=c^{-1/2}\Tr\sqrt{T_U(Z^{\otimes n})}
+ =c^{-1/2}\|(I_c\otimes\sigma^{a/2})V\|_1
+ \le c^{-u/2}\|V\|_{2\alpha}.
+\]
+The first H\"older exponent is $2/a$, interpreted as infinity for $a=0$.
+Also,
+\[
+ \Tr(VV^*)^\alpha
+ \le\sum_j\Tr(V_jV_j^*)^\alpha
+ =\sum_j\Tr(V_j^*V_j)^\alpha
+ \le k^{1-\alpha}\Tr(W^*W)^\alpha .
+\]
+For the first inequality multiply
+$(VV^*+\epsilon I)^{\alpha-1}\le(V_jV_j^*+\epsilon I)^{\alpha-1}$
+by $V_jV_j^*$ under the trace, sum and let $\epsilon\downarrow0$.
+The last inequality is concavity. Taking the infimum over $\sigma$
+and using multiplicativity proves \eqref{eq:fixed-upper}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+We select one spectral projection at a time. The point of the
+permutation decomposition is that each selected projection has
+exactly uniform marginal on its reference subspace.
+
+Fix an auxiliary block length $l$. Following the use of symmetric
+states in \cite{HT}, decompose $E^{\otimes l}$ orthogonally into
+individual irreducible permutation subspaces with projections $P_i$
+and dimensions $m_i$. Include each copy of a repeated representation
+separately. Their number $M_l$ is polynomially bounded in $l$.
+Indeed the commutant of permutations on $(\mathbb C^d)^{\otimes l}$
+has dimension at most $(l+1)^{d^2}$, by counting simultaneous orbits
+of pairs of words according to the counts of their letter pairs.
+The $P_i$ are linearly independent members of that commutant.
+
+Within the $i$th block write the positive part of the spectral
+decomposition as
+\[
+ (I\otimes P_i)Z^{\otimes l}(I\otimes P_i)=
+ \sum_{j:\ i(j)=i} z_j Q_j ,
+ \qquad z_j>0,\qquad \ell_j=\Tr Q_j.
+\]
+Take full eigenspaces within each block. The projections $Q_j$ commute
+with simultaneous permutations on $(A\otimes E)^{\otimes l}$.
+Their total number $D_l$ is again polynomially bounded by the same
+orbit count. Schur's lemma gives
+$\Tr_{A^l}Q_j=(\ell_j/m_i)P_i$ for $i=i(j)$.
+For $0\le u\le1$ put
+\begin{equation}\label{eq:bands}
+ b_j(u)=z_j^{1/2}\ell_j^{(1+u)/2}m_{i(j)}^{(1-u)/2}e^{-lqu/2}.
+\end{equation}
+Test the infimum defining $B(u)^l$ with the density
+$M_l^{-1}\sum_i P_i/m_i$. Split $\sqrt{Z^{\otimes l}}$ into rows
+by $P_i$. Within each row block the positive singular values are
+$\sqrt{z_j}$ with multiplicities $\ell_j$. The triangle inequality
+for the Schatten $2\alpha$ norm then gives
+\[
+ B(u)^l e^{-lqu/2}\le M_l^{1/2}D_l\max_j b_j(u).
+\]
+Because each $\log b_j$ is affine, finite minimax on the probability
+simplex yields a probability vector $p$ such that
+\begin{equation}\label{eq:mix}
+ \min_{u\in\{0,1\}}\sum_j p_j\log b_j(u)
+ =\min_{0\le u\le1}\max_j\log b_j(u)
+ \ge -lJ(q)/2-\log(M_l^{1/2}D_l).
+\end{equation}
+
+Now take $\lfloor n/l\rfloor$ blocks and choose one sequence of indices
+with proportions tending to $p$. In the remaining fewer than $l$
+positions choose a single positive term of the corresponding
+decomposition, using the scalar one if no positions remain.
+Write $P,Q$ for the tensor products of the selected reference
+and joint projections, $m,\ell$ for their ranks and $z$ for the
+product of the selected eigenvalues. Compression on $E^n$ gives
+$(I\otimes P)Z^{\otimes n}(I\otimes P)\ge zQ$. This compression
+commutes with $T_U$ and cannot increase the trace of a square root
+by eigenvalue interlacing. Hence, for $\eta=T_U(Q/\ell)$,
+\[
+ f_n(U)\ge\sqrt{z\ell/c_n}\ \Tr\sqrt\eta .
+\]
+The two-copy Haar average, valid for an exact $2$-design, gives
+\[
+ \E\Tr\eta^2=
+ \frac{c_n(k_n^2-1)}{N^{2n}-1}\frac1m+
+ \frac{k_n(c_n^2-1)}{N^{2n}-1}\frac1\ell
+ \le \frac1{c_n m}+\frac1{k_n\ell}.
+\]
+Indeed the twirl of the swap on $C_n$ tensored with the identity
+on both $K_n$ copies is a linear combination of the identity and
+the full swap. Taking traces against these two operators yields
+the displayed coefficients, using $\Tr_{A^n}(Q/\ell)=P/m$.
+The case $N=1$ is immediate and can be excluded here.
+
+With probability at least $1-1/n^2$, Markov's inequality and
+$1=\Tr\eta\le(\Tr\sqrt\eta)^{2/3}(\Tr\eta^2)^{1/3}$ give
+\[
+ f_n(U)\ge (2n^2)^{-1/2}
+ \min\left\{\sqrt{z\ell m},\ \sqrt z\,\ell\sqrt{k_n/c_n}\right\}.
+\]
+These are the two endpoint products in \eqref{eq:bands}, up to a
+factor $e^{o(n)}$ for fixed $l$, since $\log(c_n/k_n)=nq+o(n)$.
+By \eqref{eq:mix}, on these events
+\[
+ \frac1n\log f_n(U)\ge
+ -J(q)/2-l^{-1}\log(M_l^{1/2}D_l)-o(1).
+\]
+Let $n$ tend to infinity first and then $l$ tend to infinity. In fact the exceptional probabilities are summable at each fixed $l$, so the limit holds almost surely under any coupling by Borel--Cantelli.
+The polynomial loss disappears. The uniform upper bound
+\eqref{eq:fixed-upper} and this lower bound on events of probability
+tending to one also bound every fixed positive moment and the maximum
+with the asserted exponents.
+\end{proof}
+
+
+\section{Weighted convex splitting}\label{sec:split}
+Here the randomness is in the position of a single correlated pair. The same clipping operation as in Definition~\ref{def:clip} applies to the likelihood of each possible position. This time a centered sum replaces the Haar integral.
+
+\begin{definition}\label{def:split}
+Let $\rho_{AE}$ be finite dimensional and let $\zeta$ be a state on $A$. For a probability vector $w=(w_i)_{i=1}^M$ set
+\begin{equation}\label{split}
+ \Omega=\sum_i w_i\,\rho_{A_i E}\otimes\bigotimes_{j\ne i}\zeta_{A_j},
+ \qquad \Xi=\rho_E\otimes\zeta^{\otimes M}.
+\end{equation}
+At length $n$ replace $\rho$ by $\rho^{\tn}$ and $\zeta$ by a state on $A^n$. Let $w$ be the product of the uniform law on $M_n$ labels and $\nu^{\tn}$ for a fixed finite probability vector $\nu$, where $\log M_n/n\to R_0\ge0$. Assume $R_0>0$ or $\nu$ has at least two positive entries.
+\end{definition}
+
+\begin{theorem}\label{th:split}
+In the fixed case use $\zeta^{\tn}$ with $\rho$ supported on $\zeta\otimes\rho_E$ and $\rho\ne\zeta\otimes\rho_E$. In the optimized case take the infimum separately at each $n$ over all states on $A^n$, assuming $\rho\ne\rho_A\otimes\rho_E$. Put, respectively,
+\[
+ I_\alpha=\tD_\alpha(\rho\Vert\zeta\otimes\rho_E)
+ \quad\text{or}\quad
+ I_\alpha=\inf_{\zeta}\tD_\alpha(\rho\Vert\zeta\otimes\rho_E).
+\]
+For either $D(\Omega\Vert\Xi)$ or $P^2(\Omega,\Xi)$, denoting the resulting error by $e_n$, we have
+\begin{equation}\label{eq:splitrate}
+ \lim_n-\frac1n\log e_n
+ =\max_{0\le s\le1}\left\{s(R_0-I_{1+s})-\log\sum_i\nu_i^{1+s}\right\}.
+\end{equation}
+\end{theorem}
+
+For example, suppose $A$ and $E$ hold the same uniform classical bit, and the filler is a fair bit. The likelihood on the support of the signal is two. For $M_n$ uniform positions the exponent is $(R_0-\log 2)_+$. With the additional position law $\nu^{\tn}$, the threshold becomes $R_0+H(\nu)=\log 2$, where $H(\nu)=-\sum_i\nu_i\log\nu_i$. At sufficiently large $R_0$ the exponent is $R_0-\log 2-\log\sum_i\nu_i^2$. Thus Shannon entropy locates the threshold and collision entropy governs the large-rate error.
+
+The upper bounds on the errors are due to Li and Yao~\cite[Lemma~13]{LY} for uniform positions and to Cheng, Gao, Hirche, Huang and Liu~\cite[Proposition~3.3]{CGHHL} for general weights, both in relative entropy. Under trace distance the reliability function of uniform convex splitting was found by Cheng, Gao, Li and Qiu~\cite[Theorem~16]{CGLQ}. Li and Li~\cite{LL} determined the strong converse exponent in purified distance and asked for the reliability function~\cite[Section~VIII]{LL}; for uniform positions Theorem~\ref{th:split} gives it, the exponent in $P$ being half the one in~\eqref{eq:splitrate}. For classical $A$ and $E$ and uniform positions the problem is one of random coding, where Bastani Parizi, Telatar and Merhav~\cite{PTM} showed that the exponent of this form is exact for the information leaked over a wiretap channel. For a classical register $A$ and fixed $\zeta=\rho_A$, conditioning on the string of labels in~\eqref{split} gives independent codewords. Thus~\eqref{eq:splitrate} also gives the exponent of the expected relative entropy and expected squared purified distance of the weighted mixture of the corresponding output states from the true output. Indeed relative entropy averages over the common classical distribution, as does $1-f$, and $1-f\le P^2\le2(1-f)$. The distinction between this expectation and the error of a chosen codebook is material.
+
+\begin{proof}[Proof of Theorem~\ref{th:split}]
+First work at one block and put $\tau=\zeta\otimes\rho_E$. Omit zero-weight labels. We recall a compression proof of the relative entropy upper bound for weighted convex splitting~\cite{CGHHL}. Write $\Omega_i$ for the $i$th state in~\eqref{split} and $\zeta_{-i}=\bigotimes_{j\ne i}\zeta$. In an eigenbasis of $\zeta_{-i}$ with eigenvalues $a_j>0$, concavity of $\log$ under compression gives
+\begin{align*}
+ \Tr\Omega_i(\log\Omega-\log\Xi)
+ &\le\sum_j a_j\Tr\rho\big[\log(\langle j|\Omega|j\rangle/a_j)-\log\tau\big]\\
+ &\le\Tr\rho[\log(w_i\rho+(1-w_i)\tau)-\log\tau].
+\end{align*}
+The second step uses $\Tr_{-i}\Omega=w_i\rho+(1-w_i)\tau$. Work on the joint support of $\Xi$ with a limiting regularization. The trace inequality used in~\eqref{upper} gives
+\[
+ P^2(\Omega,\Xi)\le D(\Omega\Vert\Xi)\le G_s\,\tQ_{1+s}(\rho\Vert\tau)\sum_i w_i^{1+s}.
+\]
+Tensor powers and a product optimizer for each fixed $s>0$ give the claimed lower bound on the exponent, including zero by continuity.
+
+For the opposite direction fix $n$, writing $\rho,\rho_E$ temporarily for the block states. Denote the actual filler by $\eta$, possibly chosen arbitrarily. In the fixed case put $\zeta_*=\eta=\zeta^{\tn}$, where $\zeta$ on the right denotes the one-copy filler. In the optimized case take a universal permutation-invariant state $\zeta_*$ on $A^n$ such that
+\[
+ \frac1{n!}\sum_\pi W_\pi\eta W_\pi^*\le g_n\zeta_*
+\]
+for all $\eta$, with $g_n$ polynomial. Indeed decompose the permutation representation as a sum of irreducibles with multiplicity. Divide unit mass equally among the individual copies, uniform within each copy. Any invariant state has the form identity on each irreducible factor times a positive matrix on its multiplicity space. The number of copies bounds the required factor and is polynomial by the orbit count in Section~\ref{sec:strong}. The universal state is scalar on each isotypic summand. In the fixed case take $g_n=1$.
+
+Pinch $\rho$ separately on the spectral subspaces of $\zeta_*$ and $\rho_E$ to obtain $\bar\rho$. Let $\tau_*=\zeta_*\otimes\rho_E$, and define by functional calculus, extending by zero off the support,
+\begin{equation}\label{eq:splitwitness}
+ T_i=\min(I,w_i\bar\rho\tau_*^{-1}),\quad
+ S=\sum_i w_i\Tr\rho T_i,\quad A_2=\sum_i w_i^2 .
+\end{equation}
+The operators $T_i$ commute with simultaneous permutations of the $n$ copies. As $\rho_E$ is invariant, for $j=1,2$,
+\[
+ \Tr(\eta\otimes\rho_E) T_i^j\le g_n\Tr\tau_* T_i^j.
+\]
+For $j=1$ the last trace without $g_n$ is at most $w_i$, and for $j=2$ it is at most $w_i\Tr\rho T_i$.
+
+Set $M_i=\Tr_{A_i}[(\eta\otimes I)T_i]$, $Y_i=T_i-I\otimes M_i$ on $A_i E$, and $Y=\sum_i Y_i$ on the entire space. The $\eta$-average of each $Y_i$ is zero. Then
+\[
+ \Tr(\Omega-\Xi)Y\ge S-g_n A_2,\qquad
+ \Tr(\Omega+\Xi)Y^2\le (2+4g_n)S .
+\]
+For the second bound, cross terms vanish even in a signal summand, since at least one of the two distinct positions is in the filler state. Every diagonal term evaluated away from its signal is bounded by $\Tr(\eta\otimes\rho_E)T_i^2$ after centering. On the signal use $Y_i^2\le2T_i^2+2I\otimes M_i^2$, $T_i^2\le T_i$ and $M_i^2\le\Tr_{A_i}[(\eta\otimes I)T_i^2]$ by the Schwarz inequality for a unital completely positive map.
+For purifications attaining overlap $f$, subtract the two expectations of $Y$ and apply Cauchy--Schwarz to the difference of vectors. This yields
+\[
+ |\Tr(\Omega-\Xi)Y|^2\le 4 P^2(\Omega,\Xi)\Tr(\Omega+\Xi)Y^2.
+\]
+Thus $P^2\ge S/[16(2+4g_n)]$ whenever $S\ge2g_n A_2$. The estimate is uniform in the actual filler.
+
+To evaluate $S$, sample $i$ with probability $w_i$ independently of the common eigenvalue pair $(\lambda,\mu)$ of $(\bar\rho,\tau_*)$ with probability $\lambda$. Apply Lemma~\ref{tilt} to $n^{-1}\log(w_i\lambda/\mu)$. Its limiting log moment function is
+\[
+ \Lambda(s)=-sR_0+\log\sum_i\nu_i^{1+s}+sI_{1+s}.
+\]
+For the fixed reference this follows by pinching as before. For the optimized reference, additivity of the optimized divergence~\cite[Eq.~(3.17)]{HT} bounds the unpinched divergence from below by $nI_{1+s}$. The universal state dominates the tensor power of a one-copy optimizer divided by $g_n$, giving the reverse inequality up to $\log g_n$ by order monotonicity in the second argument. The two local pinchings cost only polynomial factors. Differentiability is~\cite[Proposition~11]{HT}, with the fixed marginal on $E$. Now $I_1>0$ and $I_{1+s}\ge I_1$. Since $s\mapsto -sR_0+\log\sum_i\nu_i^{1+s}$ is strictly decreasing on $[0,1]$, $\min\Lambda>\lim n^{-1}\log A_2$. Hence the condition on $S$ holds eventually. This proves~\eqref{eq:splitrate}.
+\end{proof}
+
+\begin{corollary}[Arbitrary position laws]\label{cor:arbitrary}
+Under the same nontriviality and support assumptions, take any sequence of finite position laws, with no restriction on the number of positions. In both cases the two errors lie between $S/b_n$ and $b_n S$ for all large $n$, with $S$ defined in~\eqref{eq:splitwitness} and a polynomial $b_n$ independent of the laws.
+\end{corollary}
+\begin{proof}
+Use the prescribed filler or the universal filler, respectively, for the upper bound. Write $v_n$ for the number of joint pinching projections. Applying $\rho\le v_n\bar\rho$ in the logarithm of the compression bound gives
+\[
+ D(\Omega\Vert\Xi)\le\sum_i w_i\Tr\bar\rho\,\log(I+v_n w_i\bar\rho\tau_*^{-1}).
+\]
+The log likelihood $\log(\lambda/\mu)$ is at most $Cn$ because the smallest positive eigenvalue of $\tau_*$ is at least $e^{-Cn}$. For the universal state this follows from its construction and the exponential bound on each representation dimension. Separate $w_i\lambda/\mu\le1$ and its complement to bound the last display by $(v_n+Cn+\log(1+v_n))S$.
+
+In block notation $D(\bar\rho\Vert\tau_*)\ge n I_1-\log v_n$, since pinching increases entropy by at most $\log v_n$ (average over $v_n$ phase rotations), and relative entropy to any product with the true reference marginal is at least the mutual information. In the fixed case use additivity for the specified product directly. Thus at least a constant $a>0$ of the $\bar\rho$-mass has log likelihood at least $nI_1/2$. It follows that
+\[
+ S\ge a\sum_i w_i\min(1,w_i e^{nI_1/2}),\qquad
+ A_2\le a^{-1}(w_{\max}+e^{-nI_1/2})S .
+\]
+If $w_{\max}\le a/(4g_n)$, the previous centered test applies for all large $n$. Otherwise trace down to the most likely position and one copy. The half trace distance is at least $w_{\max}$ times the distance of the one-copy signal from the corresponding product, uniformly positive before multiplication by $w_{\max}$ by compactness in the optimized case. Use $P$ at least the half trace distance and $S\le1$.
+\end{proof}
+
+\begingroup
+\def\Tr{\operatorname{Tr}}\def\E{\mathbb E}\def\id{\mathrm{id}}
+\def\op{\mathrm{op}}\def\HS{\mathrm{HS}}\def\cN{\mathcal N}
+\def\cD{\mathcal D}\def\cP{\mathcal P}\def\RR{\mathcal R}
+\def\EE{\mathsf E_A}\def\spr{\mathbb P}
+\def\smallp{o_{\mathbb P}}\def\bigp{O_{\mathbb P}}
+\section{The recovery error of a quantum diary}\label{sec:hp}
+
+\begin{definition}[Hayden--Preskill experiment]\label{def:hp}
+Let $A,B,C,R$ be the diary, old system, remnant and new radiation, of dimensions $d,b,c,r$. Write
+\[
+ N=db=cr,\qquad n=dc,\qquad L=n/r=c^2/b.
+\]
+Initially $BB'$ is in the pure state $\sum_{j=1}^b\sqrt{\lambda_j}|j,j\rangle$ for a probability vector $\lambda$. Apply a Haar unitary $U:AB\to CR$ and trace out $C$. The resulting channel is $\cN:A\to B'R$. A decoder $\cD:B'R\to A$ may depend on $U$ and $\lambda$.
+For $T=\cD\cN$ let $F_B$ be the overlap of $(\id\otimes T)(P)$ with $P$ at a normalized Bell projector on $A'A$, where $\dim A'=d$. Let $F_W$ be the minimum overlap over all pure input projectors $P$ on the same space. Put $F_\diamond=1-\frac12\|T-\id\|_\diamond$. A star denotes separate optimization over decoders. We also use the Petz decoder $\cP$ for the maximally mixed input~\cite{BK}.
+\end{definition}
+
+Hayden and Preskill~\cite{HP} asked when the diary can be recovered. In this model the optimal success probability is known up to a universal factor~\cite[Theorem~1]{ShP}, which does not determine the size of an error tending to zero. The estimate below retains relative precision even if that error decays exponentially.
+
+\begin{definition}[Two functions of the initial spectrum]\label{def:hpRates}
+Set $x_j=L\lambda_j$ and
+\begin{equation}\label{eq:hpRates}
+ \RR=\sum_j\lambda_j\min(1,x_j),\qquad
+ D=\sum_j\lambda_j\psi(x_j),\qquad
+ \psi(x)=\frac{x}{(1+\sqrt{1+x})^2}.
+\end{equation}
+Thus $(1+\sqrt2)^{-2}\RR\le D\le\RR$.
+\end{definition}
+
+\begin{theorem}[Relative recovery error]\label{th:hp}
+Suppose $d,b,c,r\to\infty$ with arbitrary deterministic spectra. There are absolute constants $0<a_0<A_0<\infty$ such that with probability tending to one,
+\begin{equation}\label{eq:hpBound}
+ a_0\RR\le 1-F_B^*\le 1-F_\diamond(\cP)\le A_0\RR .
+\end{equation}
+If $\RR\to0$, then
+\[
+ 1-F_B^*=(1+o_{\mathbb P}(1))D,\qquad
+ 1-F_\diamond(\cP)=(1+o_{\mathbb P}(1))D .
+\]
+Both conclusions hold for each of the six errors obtained from the three scores by optimizing or by using $\cP$.
+\end{theorem}
+
+Indeed $F_\diamond\le F_W\le F_B$ by projection onto the input vector. If $\max_j x_j\to0$, the equivalent in Theorem~\ref{th:hp} reduces to $L\sum_j\lambda_j^2/4$. A level with $x_j\to\infty$ contributes asymptotically its full weight to $D$. To see both effects at the same scale, take
+\[
+ (d,b,c,r)=(k,k^6,k^5,k^2),\qquad
+ \lambda_1=k^{-2},\qquad
+ \lambda_j=\frac{1-k^{-2}}{k^6-1}\quad(j>1).
+\]
+Then $L=k^4$ and $L\sum_j\lambda_j^2\to1$. Yet all six errors are asymptotic in probability to $5/(4k^2)$. The first level contributes $k^{-2}$ to leading order and the remaining levels together contribute $1/(4k^2)$.
+
+\subsection{The weighted Gram matrix}\label{sec:hpGram}
+\begin{definition}\label{def:hpGram}
+With indices $a,i,j,v$ in $C,A,B,R$, respectively, put
+\[
+ (R_U)_{jv,ai}=U_{av,ij},\qquad S=\sqrt{N/n}\,R_U,\qquad
+ H=\sqrt{c}\,\operatorname{diag}(\sqrt{\lambda})R_U.
+\]
+Write $H_a$ for the $d$ columns of $H$ at fixed $a$. Weights are repeated $r$ times. For $w\ge0$ let $W=\operatorname{diag}(w)$ and set
+\begin{align*}
+ X_w&=cR_U^*W R_U,\qquad m_w=\sum_j w_j,\qquad Y_w=X_w-m_w I,\\
+ T_w&=L\|w\|_2^2,\qquad A_w=\sqrt{T_w}+L\|w\|_\infty,\qquad
+ B_w=2c\|W R_U\|_{\op}/\sqrt n .
+\end{align*}
+Write $X=X_\lambda=H^*H$, $\tau=\Tr/n$, $\EE Z=(\Tr_A Z/d)\otimes I_d$ and $f_w=(\tau Y_w^2)^{1/2}$. Subscripts on $X$ or $D$ of the form $\le K$ restrict the original weights to $x_j\le K$ without renormalization.
+\end{definition}
+Unitarity gives $\Tr_C X_w/c=m_w I_d$ exactly. We use operator and Hilbert--Schmidt norms with unnormalized trace. Constants denoted by $C_0$ may increase between displays.
+
+\begin{lemma}[Gram estimates]\label{lem:hpGram}
+For each deterministic sequence $w\ge0$, with probability tending to one,
+\begin{equation}\label{eq:hpGram}
+ \|Y_w\|_{\op}\le C_0 A_w,\qquad
+ \left\|\frac1c\Tr_C Y_w^2-T_w I_d\right\|_{\op}=o(T_w).
+\end{equation}
+In particular $\tau Y_w^2=(1+o_{\mathbb P}(1))T_w$. Moreover,
+\begin{equation}\label{eq:hpMoment}
+ \frac{\|B_w\|_{L^4}}{\sqrt N}\le C_0\frac{A_w}{n},
+ \quad \|f_w\|_{L^4}\le C_0\sqrt{T_w},
+ \quad \big\|\|X_w\|_{\op}\big\|_{L^4}
+ \le C_0(m_w+L\|w\|_\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may assume $w\ne0$. For a real function $g$ of $U$ the logarithmic Sobolev inequality of Meckes and Meckes~\cite[Theorem 15 and Corollary 17]{MM} gives
+\begin{equation}\label{eq:hpConc}
+ \operatorname{Var} g\le \frac{6}{N}\E|\nabla g|^2,\qquad
+ \spr(|g-\E g|>t)\le2e^{-Nt^2/(12\ell^2)}
+\end{equation}
+when the Hilbert--Schmidt Lipschitz constant is at most $\ell$. The first inequality follows by linearization and uses the local slope.
+
+The two second moments are
+\begin{equation}\label{eq:hpTwirl}
+ \E\tau Y_w^2=\frac{(c^2-1)(Nd\|w\|_2^2-m_w^2)}{N^2-1},\qquad
+ \E\tau(\EE Y_w)^2=\frac{(c^2-1)(N\|w\|_2^2/d-m_w^2)}{N^2-1}.
+\end{equation}
+For clarity, Haar averaging of $U^{\otimes2} M(U^*)^{\otimes2}$ gives
+\[
+ \frac{(\Tr M-\Tr(FM)/N)I+(\Tr(FM)-\Tr M/N)F}{N^2-1},
+\]
+where $F$ swaps the copies. Indeed invariance under diagonal unitaries and permutations leaves only the identical and interchanged index pairings, with a possible separate coefficient on equal indices. A rotation of two coordinates by $\pi/4$ makes that coefficient the sum of the other two. Taking traces against $I,F$ now gives the formula. In $\E\tau X_w^2$, summing the two positive and two negative pairings gives, after removing $c^2/[n(N^2-1)]$,
+\[
+ cd r^2 m_w^2+c^2d^2 r\|w\|_2^2-
+ (cd^2r^2\|w\|_2^2+c^2drm_w^2)/N .
+\]
+For $\EE X_w$, apply the same average to two copies of $I_d/d\otimes\operatorname{diag}(w)$ on $AB$ and take the partial trace over the radiation in both copies. Transposition leaves the purity unchanged. Subtracting $m_w^2$ gives~\eqref{eq:hpTwirl}. The first expression there is asymptotic to $T_w$ since $m_w^2\le b\|w\|_2^2$.
+
+For unit $y\in\mathbb C^n$, $\|W R_U y\|$ has second moment $\|w\|_2^2/c$ and Lipschitz constant at most $\|w\|_\infty$. Apply~\eqref{eq:hpConc} on a $1/2$-net of size at most $5^{2n}$. Since $n/N=L/c$, for $s\ge1$ this gives
+\[
+ \spr\!\left(\sqrt c\|W R_U\|_{\op}>
+ 30(\|w\|_2+s\sqrt L\|w\|_\infty)\right)\le 2e^{-4ns^2}.
+\]
+Integration, also with $\sqrt w$ in place of $w$, gives the first and last bounds in~\eqref{eq:hpMoment} using $NL=nc$. The local slope of $f_w$ is at most $B_w$ by differentiating $X_w$. Apply~\eqref{eq:hpConc} to $f_w^2$. By Cauchy--Schwarz,
+\[
+ \E f_w^4\le T_w^2+C_0\|f_w\|_{L^4}^2 A_w^2/n^2 .
+\]
+Here $\E f_w^2\le T_w$ and $A_w^2\le2(1+L)T_w$. This proves the remaining moment bound.
+
+On the common event in the net bound at $s=1$, the map $U\mapsto X_w$ is Lipschitz in Hilbert--Schmidt norm with constant
+$\ell=60\sqrt c(\|w\|_2+\sqrt L\|w\|_\infty)$.
+Indeed expand the difference of two products, leaving $W$ on the unchanged factor in each term. On the entire unitary group the local slope has $L^2$ norm at most $C_0\ell$. Thus for $g=y^*Y_wy$ or
+\[
+ g=g_z=c^{-1/2}\|Y_w(I_c\otimes z)\|_{\HS},\qquad \|z\|=1,
+\]
+we may use~\eqref{eq:hpConc} on that common event, with constants $\ell_g=\ell$ and $\ell/\sqrt c$, respectively, at the cost of shifting the mean by at most $C_0\ell_g/\sqrt N$. To see this, extend the scalar function from the event by the infimum of its values plus $\ell_g$ times the distance. The variances of the original and extended functions are both at most $C_0\ell_g^2/N$. They agree on an event of probability at least $1/2$, giving the stated mean comparison. The exceptional probability is paid once for all vectors.
+
+Now $\E y^*Y_w y=0$ and $\ell^2/N=3600 A_w^2/n$. A $1/4$-net of size at most $9^{2n}$ proves the first part of~\eqref{eq:hpGram}, since testing a Hermitian form on such a net controls its norm within a factor two. By invariance under diary unitaries $\E g_z^2=\E\tau Y_w^2\sim T_w$, and
+\[
+ \frac{\ell^2}{c N T_w}\le\frac{C_0(1+L)}{nc}
+ =\frac{C_0}{d}(c^{-2}+b^{-1}).
+\]
+In particular $\E g_z\sim\sqrt{T_w}$ by the variance estimate. On a $1/4$-net in dimension $d$, deviations of any fixed positive multiple of $\sqrt{T_w}$ have total probability tending to zero. Apply the Hermitian form bound to $g_z^2-T_w$ to finish.
+\end{proof}
+
+\subsection{The contribution of a large weight}\label{sec:hpTrace}
+\begin{lemma}[Trace equivalent]\label{lem:hpTrace}
+If $\RR\to0$, for $1\le K\le\infty$,
+\begin{equation}\label{eq:hpTrace}
+ \tau(\sqrt{X_{\le K}}-I)^2=D_{\le K}+\smallp(\RR).
+\end{equation}
+There is a deterministic $\delta\to0$ such that
+$\|X_{\le\delta}-I\|_{\op}=\bigp(\delta)$ and
+$\|S_J S_J^*-I\|_{\op}=\smallp(1)$ for the rows of $S$ indexed by $J=\{j:x_j>\delta\}$, including all $r$ repetitions.
+\end{lemma}
+\begin{proof}
+Let $h(u)=\sum_{x_j>u}\lambda_j$. Summing $u h(u)$ over dyadic $0<u\le1$ gives at most $2\RR$, by summing first over each level. Choose one such $\delta$ between $\RR^{1/8}$ and $\RR^{1/16}$ for which $\delta h(\delta)=o(\RR)$. This is possible since the number of choices tends to infinity. In particular $h=h(\delta)$ satisfies $h^2=o(\RR)$ and $h=o(\delta)$.
+
+Write $A_1=X_{\le\delta}$ and let $w$ be the corresponding weights. Since $T_w\le\RR$ and $L\|w\|_\infty\le\delta$, Lemma~\ref{lem:hpGram} gives $\|A_1-I\|_{\op}=\bigp(\delta)$ and
+$\tau(A_1-I)^2=\tau Y_w^2+h^2=T_w+\smallp(\RR)$. Hence
+\[
+ \tau(\sqrt{A_1}-I)^2=T_w/4+\smallp(\RR)
+ =D_{\le\delta}+\smallp(\RR).
+\]
+The fraction $r|J|/n$ is at most $\RR/\delta^2=o(1)$. For a unit vector $y$ on these rows, $\|S_J^*y\|$ has second moment one and Lipschitz constant at most $\sqrt{N/n}$. By~\eqref{eq:hpConc} its mean tends to one and fixed deviations have probability at most $2e^{-\mathrm{const}\cdot n}$. A $1/4$-net for the quadratic form of $S_J S_J^*-I$ proves the asserted norm bound.
+
+Put $V=X_{\le K}-A_1$. By differentiation under the trace,
+\[
+ \tau(\sqrt{A_1+V}-\sqrt{A_1})
+ =\frac12\int_0^1\tau\big[V(A_1+tV)^{-1/2}\big]\,dt
+\]
+on the event $\|A_1-I\|_{\op}<1/2$. This identity follows by polynomial approximation of the derivative on the spectral interval and cyclicity of trace. Since the inverse square root reverses matrix order, replacing $A_1$ by $I$ on the right costs at most $C_0\|A_1-I\|_{\op}\tau V$. Indeed one may first replace it by each scalar bound $1\pm\|A_1-I\|_{\op}$ and then use the ordinary derivative bound. The cost is $\smallp(\RR)$ since $\tau V\le h$.
+
+The nonzero eigenvalues of $V$ are those of the row Gram matrix on $\delta<x_j\le K$ multiplied on both sides by $\operatorname{diag}(\sqrt{x_j})$. The row estimate bounds their ratios to the corresponding ordered $x_j$ (each repeated $r$ times) uniformly by $1\pm\smallp(1)$. The function $p(x)=(\sqrt{1+x}-1)^2$ satisfies $0\le xp'(x)\le2p(x)$. Consequently
+\[
+ \tau p(V)=\frac1L\sum_{\delta<x_j\le K}p(x_j)+\smallp(\RR)
+ =D_{\le K}-D_{\le\delta}+\smallp(\RR).
+\]
+Adding this increment to the light part proves~\eqref{eq:hpTrace}.
+\end{proof}
+
+\subsection{The Petz decoder}\label{sec:hpPetz}
+
+\begin{proposition}\label{prop:hpPetz}
+With probability tending to one, $1-F_\diamond(\cP)\le 4\RR$. If $\RR\to0$, then $1-F_\diamond(\cP)\le D+\smallp(\RR)$.
+\end{proposition}
+\begin{proof}
+The Kraus matrices of $\cN$ are $H_a/\sqrt c$. Write $H=V_0\sqrt X$ in polar form. Since $\cN(I_d)=HH^*/c$, the Petz map
+\[
+ Z\longmapsto\cN^*\big(\cN(I_d)^{-1/2}Z\cN(I_d)^{-1/2}\big)
+\]
+applies $V_0^*$ and traces out $C$, with inverses on the support and a trace-preserving completion elsewhere. As in~\cite{ShP}, the normalized sum of the diagonal Kraus matrices of the composite is
+\[
+ K_0=\Tr_C\sqrt X/c=I_d-M/2,\qquad M=\Tr_C(\sqrt X-I)^2/c .
+\]
+Indeed the composite has Kraus matrices $(V_0)_a^*H_{a'}/\sqrt c$, where $(V_0)_a$ denotes the columns at index $a$. A unitary change of Kraus coordinates includes $K_0$ among them.
+
+Write $k$ for the smallest eigenvalue of $K_0$. For unit vectors $\xi,\zeta$ on reference and diary put $t=|\langle\zeta,\xi\rangle|$. The loss of probability of the test $\zeta$ between the input $\xi$ and its decoded output is at most $t^2-(t-1+k)_+^2\le1-k^2$ by retaining just $K_0$ and using $0\le K_0\le I_d$. The input projector minus the output has trace zero and at most one positive eigenvalue, so its half trace norm is bounded by the same quantity. The pure input characterization of diamond distance~\cite[Chapter 3]{Watrous} gives
+\begin{equation}\label{eq:hpPetz}
+ 1-F_\diamond(\cP)\le1-k^2\le\|M\|_{\op}.
+\end{equation}
+
+For a general bound, let $w$ retain $x_j\le1$, $m=m_w$ and $h=1-m\le\RR$. If $m\le1/2$ the claim is immediate. Otherwise $\sqrt X\ge\sqrt{X_w}$ and for scalar $u\ge0$,
+\[
+ \sqrt u\ge\sqrt m+(u-m)/(2\sqrt m)-(u-m)^2/(2m^{3/2}).
+\]
+By functional calculus, partial trace and Lemma~\ref{lem:hpGram},
+\[
+ \|M\|_{\op}\le2(1-\sqrt m)+m^{-3/2}
+       \|\Tr_C Y_w^2/c\|_{\op}
+ \le 2h+(1+\smallp(1))2^{3/2} T_w .
+\]
+Since $h+T_w=\RR$ this suffices. Taking the normalized trace before the norm estimate and using~\eqref{eq:hpTwirl} also yields $\E\tau(\sqrt X-I)^2\le 3\RR$ in this case.
+
+Now suppose $\RR\to0$. If $\max_j x_j\to0$, Lemma~\ref{lem:hpGram} with $w=\lambda$ gives $\|X-I\|_{\op}=\smallp(1)$. Thus $(\sqrt X-I)^2\le (1/4+\smallp(1))(X-I)^2$, and the same lemma gives $\|M\|_{\op}\le (1/4+\smallp(1))T_\lambda=D+\smallp(\RR)$.
+
+On a subsequence where $\max_j x_j\ge\eta>0$, fix a unit vector $z$ on the diary. The function
+\[
+ g_z=\sqrt{z^*M z}=c^{-1/2}\|(\sqrt X-I)(I_c\otimes z)\|_{\HS}
+\]
+has Lipschitz constant at most $\sqrt{2\|\lambda\|_\infty}$. Indeed $H\mapsto|H|$ is $\sqrt2$-Lipschitz in Hilbert--Schmidt norm. Apply the scalar absolute value to the Hermitian block matrix with $H,H^*$ off the diagonal and zeros on the diagonal. Absolute value is contractive in this norm on Hermitian matrices, by expanding in the two eigenbases and using $||s|-|t||\le|s-t|$. By diary invariance $\E g_z^2=\E\tau(\sqrt X-I)^2=O(\RR)$, independent of $z$. Since
+\[
+ \frac{N\RR}{\|\lambda\|_\infty}\ge db\min(1,\eta),
+\]
+the concentration and net argument of Lemma~\ref{lem:hpGram} gives $\|M-(\E g_z^2)I_d\|_{\op}=\smallp(\RR)$. Its normalized trace therefore differs from $\E g_z^2$ by $\smallp(\RR)$, and this trace is $D+\smallp(\RR)$ by Lemma~\ref{lem:hpTrace}. These cases exhaust the possibilities after passage to further subsequences. Equation~\eqref{eq:hpPetz} proves the claim.
+\end{proof}
+Propositions~\ref{prop:hpconverse} and~\ref{prop:hpsharpconverse} below complete the proof of Theorem~\ref{th:hp}.
+\endgroup
+
+\begingroup
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\E}{\mathbb E}
+\providecommand{\C}{\mathbb C}
+\providecommand{\op}{\mathrm{op}}
+\providecommand{\HS}{\mathrm{HS}}
+\newcommand{\hprisk}{\mathcal R}
+\newcommand{\hppr}{\mathbb P}
+\newcommand{\hpperp}{\mathsf P_{\!\perp}}
+\def\EE{\mathsf E_A}
+\section{A converse for all decoders}\label{sec:hpconverse}
+
+We assume the dimension limits of Theorem~\ref{th:hp}. We use the variational argument of~\cite{ShP}. Write
+$\hpperp Z=Z-\EE Z$ and
+$\|Z\|_{2,\tau}^2=\tau(Z^*Z)$. Thus $\EE$ is the orthogonal projection onto
+operators acting on the remnant alone. Define
+\begin{equation}\label{eq:hpdual}
+ b_X=\max_{q\ge0,\ \Tr q^2=c}\tau|\sqrt X Q|,
+ \qquad Q=q\otimes I_d .
+\end{equation}
+Then $\sqrt{F_B^*}\le b_X\le1$. Indeed, stacking a decoder's Kraus
+operators $D_\ell$ gives an isometry. By duality of the Euclidean norm,
+its Bell score satisfies
+\[
+ \sqrt{F_B}=\max_{\|\omega\|_{\HS}=1}
+ \frac{|\sum_{\ell,a}\overline{\omega_{\ell a}}\Tr(D_\ell H_a)|}{d\sqrt c}
+ \le \max_{\|\omega\|_{\HS}=1}
+ \frac{\|H(\omega^*\otimes I_d)\|_1}{d\sqrt c}=b_X.
+\]
+Here $H_a$ consists of the columns of $H$ indexed by the remnant basis
+element $a$, and $\|\cdot\|_1$ denotes the unnormalized trace norm.
+Take $q=\sqrt c\,(\omega^*\omega)^{1/2}$ in the last step, allowing
+zero Kraus operators so that $\omega$ can have at least $c$ rows.
+The estimate $b_X\le1$ follows by Cauchy--Schwarz.
+
+Choose a maximizing $Q$ and a unitary $V$ with
+\begin{equation}\label{eq:hpdistance}
+ \Delta^2=\|\sqrt X-QV\|_{2,\tau}^2=2-2b_X .
+\end{equation}
+For any Hermitian $J$ with $\EE J=0$,
+\begin{equation}\label{eq:hpwitness}
+ |\tau(XJ)|\le 2\sqrt{\tau(XJ^2)}\,\Delta
+                    +\|J\|_{\op}\Delta^2.
+\end{equation}
+Indeed $\tau(Q^2J)=0$. Set $G=\sqrt X-QV$, expand
+$X-Q^2=G\sqrt X+\sqrt X G^*-GG^*$ and use Cauchy--Schwarz.
+This removes the unknown remnant state from the lower bound.
+
+\begin{proposition}\label{prop:hpconverse}
+There is an absolute $a_0>0$ such that, with probability tending to one,
+$1-F_B^*\ge a_0\hprisk$.
+\end{proposition}
+\begin{proof}
+Put $w_j=\min(\lambda_j,1/L)$, $M_0=X_w$, $J=\hpperp M_0$.
+The choice of $w$ gives
+$L\sum_j\lambda_j w_j=\hprisk$, $T_w\le\hprisk$ and
+$X-M_0\ge0$ with $\tau(X-M_0)\le\hprisk$.
+Polarizing~\eqref{eq:hpTwirl} yields
+\[
+ \E\tau(XJ)=\frac{(1-d^{-2})(1-c^{-2})}{1-N^{-2}}\,\hprisk .
+\]
+We verify concentration at this scale. For nonnegative weights $u,v$,
+write $u^2=(u_j^2)_j$. The Poincar\'e inequality in~\eqref{eq:hpConc} gives
+\begin{equation}\label{eq:hppoincare}
+ \operatorname{Var}\tau(X_u\hpperp X_v)
+ \le \frac{C_1}{n^2}\E\tau\left[
+ X_{Lu^2}(\hpperp X_v)^2+X_{Lv^2}(\hpperp X_u)^2\right]
+\end{equation}
+for an absolute constant $C_1$. In fact $X_u=L S^*\operatorname{diag}(u)S$,
+with each entry of $u$ repeated $r$ times. The gradient with respect to the real Hilbert--Schmidt inner product on $S$ is
+$2L/n$ times the sum of $\operatorname{diag}(u)S\hpperp X_v$ and
+the term with $u,v$ interchanged. The change of variables from $S$ to $U$ multiplies the
+squared gradient bound by $N/n$, and the Poincar\'e constant is $O(1/N)$.
+
+Take $u=\lambda$, $v=w$. By~\eqref{eq:hpMoment} and orthogonal projection,
+\[
+ \big\|\|X_{Lu^2}\|_{\op}\big\|_{L^2}\le C_2(T_u+L^2\|u\|_\infty^2),
+ \qquad
+ \big\|\tau[(\hpperp X_u)^2]\big\|_{L^2}\le C_2 T_u .
+\]
+Set $x_*=\max_j x_j$. If $x_*\le1$, then $u=v$, $T_u=\hprisk$ and
+$x_*^2\le L\hprisk$. Thus the expectation on the right
+of~\eqref{eq:hppoincare} is $O((1+L)\hprisk^2)$.
+If $x_*>1$, the first term is at most $4T_u\|M_0\|_{\op}^2$ since
+$\tau X_{Lu^2}=T_u$. The expected second term is $O(T_u)$ by
+Cauchy--Schwarz, since $T_w\le1$ and $L\|w\|_\infty\le1$.
+Also $\E\|M_0\|_{\op}^2=O(1)$ and $T_u\le x_*\hprisk\le L\hprisk^2$.
+Since $L\le n$, the variance is $O(\hprisk^2/n)$ in both cases.
+
+Consequently $\tau(XJ)\ge\hprisk/2$ with probability tending to one.
+On an event of probability tending to one, Lemma~\ref{lem:hpGram} gives
+$\tau(J^2)\le 2\hprisk$ and $\|M_0\|_{\op}\le C_3$ for an absolute
+constant. Hence
+\[
+ \tau(XJ^2)\le\|M_0\|_{\op}\tau(J^2)+\tau(X-M_0)\|J\|_{\op}^2
+ \le (2C_3+4C_3^2)\hprisk .
+\]
+Equation~\eqref{eq:hpwitness} forces $\Delta^2\ge 2a_0\hprisk$ for
+some absolute $a_0>0$. Now $1-F_B^*\ge1-b_X^2\ge\Delta^2/2$.
+\end{proof}
+
+\begin{proposition}\label{prop:hpsharpconverse}
+If $\hprisk\to0$, then $1-F_B^*\ge D-o_{\hppr}(\hprisk)$.
+\end{proposition}
+\begin{proof}
+Since $Q=I$ is feasible, Lemma~\ref{lem:hpTrace} yields
+\[
+ \Delta^2\le \|\sqrt X-I\|_{2,\tau}^2=D+o_{\hppr}(\hprisk).
+\]
+The triangle inequality and positivity of $Q$ imply
+\begin{equation}\label{eq:hpqclose}
+ \|Q-I\|_{2,\tau}\le \|QV-I\|_{2,\tau}=O_{\hppr}(\sqrt{\hprisk}).
+\end{equation}
+
+Fix $K>1$. Let $X_0=X_{\le K}$ and let $H_1$ consist of the rows of $H$ with $x_j>K$.
+Write $m=\sum_{x_j>K}\lambda_j\le\hprisk$ and $Y=\sqrt{X_0}$.
+We first prove
+\begin{equation}\label{eq:hpsmallprojection}
+ \|\EE Y-I\|_{\op}=o_{\hppr}(1),\qquad
+ \|\EE Y-I\|_{2,\tau}=o_{\hppr}(\sqrt{\hprisk}).
+\end{equation}
+For deterministic nonnegative $v$ with $m_v\le1$ and
+$L\|v\|_\infty\le K$, we have
+\begin{equation}\label{eq:hpremnant}
+ \|\EE X_v\|_{\op}\le m_v+o_{\hppr}(1).
+\end{equation}
+Indeed for unit $z\in\C^c$ the square root of the associated
+quadratic form equals
+\[ d^{-1/2}\|\operatorname{diag}(\sqrt{Lv})S(z\otimes I_d)\|_{\HS}. \]
+Its second moment is $m_v$ and its Lipschitz constant is at most
+$\sqrt{KN/(nd)}$. Take a net of radius $d^{-1/2}$ and use the same
+upper deviation from the mean. Its cardinality is at most
+$(1+2\sqrt d)^{2c}$ and the tail at a fixed point is at most
+$2\exp(-cd/(12K))$ by~\eqref{eq:hpConc}. Passing to the supremum proves
+\eqref{eq:hpremnant}.
+
+The estimate for $X_{\le\delta}$ in Lemma~\ref{lem:hpTrace} gives
+$X_0\ge(1-o_{\hppr}(1))I$. Since $2Y\le I+X_0$,
+\eqref{eq:hpremnant} proves the first part of~\eqref{eq:hpsmallprojection}.
+For $Z=(Y-I)^2$, it also gives
+$\|\EE Z\|_{\op}=o_{\hppr}(1)$ by $\EE Z=I+\EE X_0-2\EE Y$.
+Now $\tau Z=D_{\le K}+o_{\hppr}(\hprisk)=O_{\hppr}(\hprisk)$
+by Lemma~\ref{lem:hpTrace}, so
+$\|\EE Z\|_{2,\tau}^2\le\|\EE Z\|_{\op}\tau Z=o_{\hppr}(\hprisk)$.
+The weights retained in $X_0$ have $T_v\le K\hprisk$.
+By~\eqref{eq:hpTwirl},
+$\E\|\EE X_0-I\|_{2,\tau}^2\le m^2+O(K\hprisk/d^2)=o(\hprisk)$.
+Using $2(Y-I)=X_0-I-Z$ proves~\eqref{eq:hpsmallprojection}.
+
+Since $\tau Q^2=1$, we conclude from~\eqref{eq:hpqclose}
+and~\eqref{eq:hpsmallprojection} that
+\[
+ \tau(YQ^2)-\tau Y
+ =\tau\big[(\EE Y-I)\{2(Q-I)+(Q-I)^2\}\big]
+ =o_{\hppr}(\hprisk).
+\]
+The linear term uses the normalized Hilbert--Schmidt bound and the
+quadratic term the operator bound. Factoring $YQ=Y^{1/2}Y^{1/2}Q$
+now gives
+\begin{equation}\label{eq:hpboundedpart}
+ \tau|YQ|\le\sqrt{\tau(Y)\tau(YQ^2)}
+ \le \tau Y+o_{\hppr}(\hprisk)
+ =1-\tfrac12(m+D_{\le K})+o_{\hppr}(\hprisk).
+\end{equation}
+
+It remains to control the discarded rows \emph{after} optimizing $Q$.
+Let $P$ be the orthogonal projection onto the range of $H_1^*$. Then
+$\tau P\le \#\{j:x_j>K\}/L\le m/K$.
+Writing $S_1$ for the corresponding rows of $S$, the row estimate
+of Lemma~\ref{lem:hpTrace} gives $P\le 2S_1^*S_1$ with probability
+tending to one. In~\eqref{eq:hpremnant} take
+$v_j=L^{-1}\mathbf{1}_{\{x_j>K\}}$ to get
+$\|\EE P\|_{\op}=o_{\hppr}(1)$.
+Thus $\|P(Q-I)\|_{2,\tau}^2\le
+\|\EE P\|_{\op}\|Q-I\|_{2,\tau}^2=o_{\hppr}(\hprisk)$, and
+\[
+ n^{-1}\|H_1 Q\|_1
+ \le \sqrt m\,\|P Q\|_{2,\tau}
+ \le m/\sqrt K+o_{\hppr}(\hprisk).
+\]
+Adding this to~\eqref{eq:hpboundedpart} by the trace norm triangle
+inequality, using $b_X=n^{-1}\|HQ\|_1$, gives $b_X\le1-D/2+\hprisk/\sqrt K+o_{\hppr}(\hprisk)$,
+since $D-D_{\le K}\le m$. First let the dimensions grow at fixed $K$,
+then let $K\to\infty$. Squaring proves the assertion.
+\end{proof}
+
+\begin{corollary}[Mean errors]\label{cor:hpmean}
+For any of the six errors $e$ in Theorem~\ref{th:hp}, the quotient
+$\E e/\hprisk$ is bounded above and away from zero by absolute constants
+for all sufficiently large dimensions along the sequence.
+If $\hprisk\to0$, then $e/D\to1$ in $L^1$.
+\end{corollary}
+\begin{proof}
+Let $w_j=\lambda_j\mathbf{1}_{\{x_j\le1\}}$.
+The deterministic estimate in Proposition~\ref{prop:hpPetz} gives
+\[
+ e\le 2\hprisk+ 2^{3/2}\|\Tr_C Y_w^2/c\|_{\op}.
+\]
+This also holds if $m_w\le1/2$, since then $2\hprisk\ge1$.
+Write $Z_w=\|\Tr_C Y_w^2/c\|_{\op}/T_w$, with value zero for $T_w=0$.
+We show uniform integrability along the sequence. Let $G_w$ be the
+event used for the Lipschitz extension in Lemma~\ref{lem:hpGram}.
+On the complement, $Z_w\le d f_w^2/T_w$ for $T_w>0$,
+so~\eqref{eq:hpMoment} gives
+$\E[Z_w\mathbf{1}_{G_w^c}]\le C_4 d e^{-2n}=o(1)$.
+On $G_w$, use the same $1/4$-net and extended functions $g_z$ as
+in that lemma. Their means are at most $2\sqrt{T_w}$ for large
+dimensions and their Lipschitz constants are at most $\ell/\sqrt c$.
+For $t\ge32$, the net bound and~\eqref{eq:hpConc} imply
+\[
+ \hppr(G_w\cap\{Z_w>t\})
+ \le 2\cdot9^{2d}\exp\left(-\frac{cNT_w t}{96\ell^2}\right).
+\]
+Indeed some $g_z$ on the net must exceed $\sqrt{tT_w/2}$.
+Since $cNT_w/(d\ell^2)\to\infty$, integration yields a bounded
+second moment on $G_w$. This proves uniform integrability of $Z_w$
+and hence of $e/\hprisk$, using $T_w\le\hprisk$.
+Apply Theorem~\ref{th:hp} and $D\ge(1+\sqrt2)^{-2}\hprisk$.
+\end{proof}
+\endgroup
+
+
+\section{What rare failures measure in a spin system}\label{sec:pressure}
+
+The preceding construction gives an operational way to read a thermodynamic transition. The relation between recovery and the pressure of a spin system was found for the success probability in~\cite{ShP}; here it is the error.
+
+\begin{definition}\label{def:spin}
+On a cube $\Lambda\subset\mathbb Z^a$ with volume $V$ let $G_\Lambda$ be the sum of translates contained in $\Lambda$ of a fixed finite list of bounded Hermitian finite-range interactions. The site dimension is $q\ge2$. Use $b=q^V$ and as $\lambda$ the spectrum of $e^{-\beta G_\Lambda}/Z_\Lambda(\beta)$, where $\beta>0$. Put
+\[
+ Z_\Lambda(u)=\Tr e^{-uG_\Lambda},\quad p(u)=\lim_{\Lambda\uparrow\mathbb Z^a}V^{-1}\log Z_\Lambda(u),\quad
+ K_\beta(s)=p((1+s)\beta)-(1+s)p(\beta).
+\]
+The scrambling unitary is still Haar. Spatial locality is used only in the preparation.
+\end{definition}
+
+\begin{theorem}\label{th:spin}
+Suppose $d,b,c,r\to\infty$ in Definition~\ref{def:hp} and $V^{-1}\log L\to x$. For each of the six errors $e$ in Theorem~\ref{th:hp},
+\begin{equation}\label{eq:spin}
+ -V^{-1}\log e\ \longrightarrow\
+ J_\beta(x)=\max_{0\le s\le1}\{-sx-K_\beta(s)\}
+ \quad\text{in probability}.
+\end{equation}
+The same limit holds for $-V^{-1}\log\E e$. At every $0\le s\le1$,
+\begin{equation}\label{inverse}
+ K_\beta(s)=\max_{0\le x\le\log q}\{-sx-J_\beta(x)\}.
+\end{equation}
+If $p$ has a derivative jump at $u_0\in(\beta,2\beta)$, the set of $x$ for which the maximizing parameter in~\eqref{eq:spin} can be $s_0=u_0/\beta-1$ is a closed interval of length $\beta[p'_+(u_0)-p'_-(u_0)]$. On this interval the slope of the error exponent is $-s_0$.
+\end{theorem}
+\begin{proof}
+For each $s\in[0,1]$, $\min(1,L\lambda_j)\le(L\lambda_j)^s$ on positive weights. For the reverse bound at exponential scale we must accommodate coexistence, where the derivative in Lemma~\ref{tilt} may fail to exist.
+
+Tile the cube by disjoint cubes of side $l$ and leave uncovered sites free. Removing all other interactions changes the Hamiltonian by operator norm at most $C(V/l+o_l(V))$ as $V\to\infty$ at fixed $l$, by counting sites near a cut or in the uncovered strip. The min--max principle bounds every ordered energy change by this amount. In particular the normalized log partition functions differ by at most $C|u|(1/l+o_l(1))$. For the tiled system they converge to $p_l(u)=l^{-a}\log Z_{[1,l]^a}(u)$. This proves existence of the pressure and uniform convergence on bounded intervals by comparing upper and lower limits. Each log Gibbs weight in order changes by at most $2C\beta(V/l+o_l(V))$. The function $\log(z\min(1,Lz))$ is $2$-Lipschitz in $\log z$.
+
+For the tiled system choose an eigenvalue with its own probability and put $Z_V=V^{-1}\log(L\lambda_j)$. The limiting log moment function at fixed $l$ is $sx+p_l((1+s)\beta)-(1+s)p_l(\beta)$, smooth in $s$. The free strip contributes $o_l(1)$. Apply Lemma~\ref{tilt} and then let $l\to\infty$. This gives~\eqref{eq:spin} for the deterministic quantity $\mathcal R$ from~\eqref{eq:hpRates}, and Theorem~\ref{th:hp} and Corollary~\ref{cor:hpmean} transfer it to $e$ and its expectation.
+
+The finite-volume log moment of the Gibbs weights per site is convex, decreasing and has derivative at zero in $[-\log q,0]$ by the entropy bound. Every limiting supporting slope needed on $[0,1]$ can therefore be chosen in that same interval, using one-sided slopes at endpoints. Choose $-x$ equal to such a slope to prove~\eqref{inverse}. All these $x\in[0,\log q]$ are feasible. Take $c$ a power of $q$ with exponent $(1+x/\log q)V/2+o(V)$, and take $d=c$, $r=b$. At $s_0$ the maximizing condition is $-x\in\partial K_\beta(s_0)$. The two one-sided derivatives give the stated length.
+\end{proof}
+
+For a uniform spectrum and $x<\log q$, Theorem~\ref{th:hp} gives the finer equivalent $e\sim L/(4q^V)$ in probability. At a phase transition,~\eqref{inverse} identifies pressure differences even without a single energy density. The success calculation of~\cite{ShP} involves inverse temperatures between $\beta/2$ and $\beta$. The failure calculation here covers $[\beta,2\beta]$. Both are unchanged by shifting the zero of energy. Neither calculation estimates the time required to implement a decoder.
+
+\subsection{Direct randomization of an interacting system}
+There is a way to check the pressure prediction in a different experiment. Start with the Gibbs state itself, with no reference, mix its sites by a random unitary and discard some of them. The spectrum may have long-range correlations. Write $\rho_V=e^{-\beta G_\Lambda}/Z_\Lambda(\beta)$.
+
+\begin{corollary}\label{cor:direct}
+Factor $q^V=c_V k_V$ with $c_V\to\infty$ and $\log k_V/V\to y>0$. Assume the entropy deficit per site has positive lower limit,
+\[
+ \liminf_V V^{-1} D(\rho_V\Vert I/q^V)>0.
+\]
+For the randomization error $D$ or $P^2$ to the uniform state on $c_V$, the mean exponent per site for exact $3$-designs and the typical exponent for exact $4$-designs both equal $J_\beta(\log q-2y)$. For exact $2$-designs the exponent of the squared fidelity itself, both in probability and in mean, is
+\begin{equation}\label{eq:hot}
+ \max_{0\le u\le1}\left\{u(\log q-2y)
+ -(1+u)p(\beta/(1+u))+p(\beta)\right\}.
+\end{equation}
+The latter formula holds also for the maximal squared fidelity over all unitaries and needs no entropy deficit assumption.
+\end{corollary}
+\begin{proof}
+With trivial reference,~\eqref{clip} is exactly~\eqref{eq:hpRates} for $\mathcal R$ with $L=c_V/k_V$. The tiling argument gives its exponent $J_\beta(\log q-2y)$. The convex functions $V^{-1}\log\Tr\rho_V^{1+s}$ have derivatives at zero at least $-\log q+\epsilon$ for some $\epsilon>0$ eventually. Thus $J_\beta(\log q-2y)\le\max(0,2y-\epsilon)<2y$. Proposition~\ref{one} applies and~\eqref{upper} has the desired pressure limit for every $s>0$. This proves the first assertion.
+
+For the second, the deterministic H\"older bound in Lemma~\ref{lem:club} for a single state gives~\eqref{eq:hot} as a lower bound on the exponent. For a matching construction fix a tile side $l$ as above. The tiled state has polynomially many distinct eigenvalues in $V$ at fixed $l$, by counting the occupations of the finitely many tile levels. Its ordered eigenvalues are within a factor $e^{O(V/l)+o_l(V)}$ of those of $\rho_V$. Work in the eigenbasis of $\rho_V$ and assign the tiled eigenvalues in this order. Order comparison and monotonicity of the square root bound the loss in log fidelity by $O(V/l)+o_l(V)$ for every unitary.
+
+For clarity, assign to the tile eigenvalues $\pi_j$ empirical frequencies $t_j$ among $M=\lfloor V^{1/a}/l\rfloor^a$ tiles. The projection on these words, times the free sites, has rank $\ell=\exp(MH(t)+o_l(V))$ and mass $\exp(-M D(t\Vert\pi)+o_l(V))$, by the multinomial formula. Here $H(t)=-\sum_j t_j\log t_j$ and $D(t\Vert\pi)=\sum_jt_j\log(t_j/\pi_j)$. For its normalized projector the purity calculation in Theorem~\ref{thm:strong} gives expected output purity at most $1/c_V+1/(k_V\ell)$. Using Markov's inequality with factor $V$ and retaining only this type, the squared fidelity is at least its mass times $\min(1,k_V\ell/c_V)/(2V)$ with probability at least $1-1/V$. Approximate the best probability vector by types. The resulting upper bound on the tiled exponent is
+\[
+ \min_t\left\{l^{-a}D(t\Vert\pi)
+ +\big(\log q-2y-l^{-a}H(t)\big)_+\right\}.
+\]
+Write the positive part as a maximum over slopes $u\in[0,1]$. Convexity in $t$ and affinity in $u$ allow minimax~\cite{Sion}. Minimizing at $t_j\propto\pi_j^{1/(1+u)}$ gives~\eqref{eq:hot} with $p_l$ in place of $p$. Let $l\to\infty$. The deterministic bound and the high-probability construction also give the mean and optimized exponents.
+\end{proof}
+
+In particular, if $x\in(-\log q,\log q)$ and $y=(\log q-x)/2$, randomization and diary recovery have the same failure exponent under the hypotheses of Corollary~\ref{cor:direct}. The two experiments need no coupling. In the first one discards degrees of freedom of the Gibbs state. In the second one decodes an external input using a purification of that state. The equality follows from the common clipped mass.
+
+\begin{proposition}[A bulk criterion]\label{prop:bulk}
+Expand the interaction in a tensor product basis consisting at each site of the identity and traceless Hermitian matrices, orthonormal for normalized trace. Suppose some nonidentity basis word of fixed finite support has a nonzero coefficient in the sum $G_\Lambda$ for translates far from the boundary. Then the entropy deficit hypothesis of Corollary~\ref{cor:direct} holds for every $\beta>0$.
+\end{proposition}
+\begin{proof}
+Let $e_\infty$ denote the limiting normalized trace of $G_\Lambda$ per site. It exists by counting translates. The pressure satisfies $p'(0)=-e_\infty$ since the proof of Theorem~\ref{th:spin} gives $|p(u)-p_l(u)|\le C|u|/l$ and $p_l'(0)\to-e_\infty$.
+
+Choose the sign of the word $W$ so that its bulk coefficient $a$ is positive. Pack translates at a fixed positive density $\delta$, separated by more than the interaction range. On each selected support $S$ use the state $(I-tW)/q^{|S|}$ and put the uniform state elsewhere, independently. For small positive $t$ this is a state. Its relative entropy from the uniform product per selected support is at most $C_Wt^2$ by Taylor expansion. Its energy decreases by exactly $ta$ per support since each term meets at most one selected support and tensor words are orthogonal. Nonnegativity of its relative entropy from the Gibbs state implies
+\[
+ p(\beta)\ge\log q-\beta e_\infty+\delta(\beta ta-C_Wt^2)>\log q-\beta e_\infty
+\]
+on taking $t$ small. For every supporting slope $v$ at $\beta$, $\log q-p(\beta)+\beta v>0$. Equality would make $p$ affine on $[0,\beta]$, contradicting this strict bound and $p'(0)=-e_\infty$. Every subsequential limit of finite-volume derivatives at $\beta$ is a supporting slope by convexity, and these derivatives are bounded. The finite-volume deficit per site is $\log q-p_\Lambda(\beta)+\beta p'_\Lambda(\beta)$ with $p_\Lambda=V^{-1}\log Z_\Lambda$. This proves the claim.
+\end{proof}
+
+\begin{corollary}[A transition in the planar Potts model]\label{cor:potts}
+Let $G_\Lambda=-\sum_{\{i,j\}}\mathbf{1}_{\{\sigma_i=\sigma_j\}}$ on the edges of the square lattice, with $q\ge5$ colours. Put $u_c=\log(1+\sqrt q)$. For $u_c/2<\beta<u_c$, the failure exponent of Theorem~\ref{th:spin} has an affine interval of positive length with slope $1-u_c/\beta$. For $q=5$ and $\beta=2u_c/3$ the slope in $x$ is $-1/2$ and the corresponding slope in discard rate $y$ in Corollary~\ref{cor:direct} is $1$.
+\end{corollary}
+\begin{proof}
+The edge interaction has a nonzero coefficient on the product of two copies of a nonzero traceless diagonal colour observable, so Proposition~\ref{prop:bulk} applies. At $u_c$ the wired and free infinite-volume random-cluster measures differ by Duminil-Copin et al.~\cite[Theorem~1.2]{DC}. In a monotone coupling, equality of every edge mean would force equality almost surely. Hence by symmetry their open-edge densities differ. As in~\cite{ShP}, the Edwards--Sokal coupling~\cite{Grimmett} gives two supporting slopes of the same pressure, namely twice these densities divided by $1-e^{-u_c}$. Indeed monochromatic and free boundaries have the same limiting pressure by a surface bound. For an edge at distance at least $j$ from the boundary, domain monotonicity bounds its mean between the corresponding infinite-volume mean and the mean in a box of radius $j$ around that edge. Take the volume limit followed by $j\to\infty$ to obtain the two limits of finite-volume derivatives. Apply the supporting-line inequality and Theorem~\ref{th:spin}.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+\emph{The best unitary above the critical rate.} What is the exponent of $\inf_U D(\omega_U\Vert\xi_n)$ for a general state and $r>r_{\rm c}$? By Theorem~\ref{th:reliability} it is at least $\err(r)$, and by~\eqref{eq:every-upper} it is at most the supremum of $s(2r-\tD_{1+s}(\rho\Vert\sigma))$ over all $s\ge0$ when $E$ is finite dimensional and $2r<D_{\max}(\rho\Vert\sigma)$. It can be larger than $\err(r)$: for a pure input without reference and $2\log k_n\ge n\log N$ some unitary makes the error vanish, while~\eqref{eq:reliability} stays finite. For catalytic decoupling Li and Yao~\cite{LY} leave the range above their critical rate open as well.
+
+\smallskip\noindent\emph{Approximate designs.} Suppose the moments of $U$ up to order four agree with Haar moments up to a relative error $\varepsilon_n$. How fast must $\varepsilon_n$ decay for the exponent in Theorem~\ref{th:reliability} to remain $\err(r)$? Below $r_{\rm c}$ the lower bound on the error holds for every unitary, so only the upper bound, which uses second moments, is at stake. Above $r_{\rm c}$ the proof of Lemma~\ref{lem:mom} uses cancellations between moments of order one which leave a quantity exponentially small in $n$. A relative error that is not itself exponentially small does not preserve them.
+
+\smallskip\noindent\emph{The recovery constant for designs.} Does $1-F_\diamond^*=(1+o_{\mathbb P}(1))D$, as in Theorem~\ref{th:hp}, hold when $U$ is drawn from an exact unitary design of some fixed order at least four? Order three is not enough. Take the Clifford group, dimensions which are powers of two, a uniform spectrum and $r/d\to\infty$. Then recovery is exact with probability tending to one, while $D>0$. For higher orders the step that fails is Lemma~\ref{lem:hpGram}, which controls an operator norm by concentration on the unitary group over a net of exponential size. A design of fixed order does not give such a tail.
+
+\smallskip\noindent\emph{Trace distance.} The exponents for trace distance are known for Haar unitaries~\cite[Theorem~26]{CGLQ} and differ from those above. Do exact designs of some fixed order at least four give them? Order three is not enough: in the opening example the mean trace distance for the Clifford group is $O(2^{-n})$, against order $2^{-n/2}$ for Haar unitaries. Proposition~\ref{one} bounds the fidelity, which determines the purified distance $P$. It does not determine the exponent of the trace distance, which lies only between $P^2/2$ and $P$.
+
+\smallskip\noindent\emph{Sharp constants.} Theorem~\ref{th:hp} gives the recovery error including its coefficient. Is there a formula of this kind for $D(\omega_U\Vert\xi_n)$ with a general state and Haar $U$? The lower bound in Proposition~\ref{one} cuts the spectrum at $4/L_i$ and uses the triangle inequality~\eqref{tri}, and neither step keeps constants. Section~\ref{sec:hp} keeps them for the Hayden--Preskill input through Lemma~\ref{lem:hpGram}. No such operator estimate is proved here for a general state.
+
+\section{Finite checks}\label{sec:checks}
+The table compares the normalization in~\eqref{eq:hpTwirl} with $1{,}600$ independent Haar draws per row, obtained from complex Gaussian matrices by a QR decomposition with the phases of the triangular diagonal corrected. The weights are proportional to $j^2$, $1\le j\le b$. The two pairs of columns are the normalized squared Hilbert--Schmidt norms before and after projection onto the remnant algebra.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$\tau Y_w^2$}&\multicolumn{2}{c}{$\tau(\mathsf E_A Y_w)^2$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$(d,b,c,r)$ & Formula & Mean & Formula & Mean\\
+\midrule
+$(2,4,2,4)$ & .25206 & .25255 & .02730 & .02741\\
+$(3,4,2,6)$ & .27608 & .27710 & .01203 & .01201\\
+$(3,6,6,3)$ & 1.49917 & 1.50315 & .07025 & .07023\\
+$(4,8,4,8)$ & .38094 & .37937 & .01006 & .01008\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a separate block with $(c,k,m)=(3,4,2)$, the quadratic moment in Lemma~\ref{lem:mom} is $0.05478$ by the formula and $0.05433$ over $5{,}000$ draws, with estimated standard error $0.00018$. There are $12$ cubic and $216$ quartic permutation pairs left by the fixed point test in~\eqref{eq:wg}, and the script enumerates them. The proofs use no numerical estimates.
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrain}, with the Brain framework~\cite{BrainFramework}. The questions on high discard rates and on a converse for every unitary come from Berta, Cheng and Yao~\cite{BCY}. The Math Brain atlas of the author's public work is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data availability}
+The proofs are analytic. The finite calculations of Section~\ref{sec:checks} are produced by the Python program \texttt{check.py} that accompanies the source. No data are used.
+This paper: \href{https://github.com/yspennstate/quantum-decoupling-reliability}{github.com/yspennstate/quantum-decoupling-reliability}.
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems that prove mathematical results. OpenAI Codex, working from the material of Math Brain, formulated the extensions, developed the proofs and the numerical checks and wrote the draft. The question on high discard rates and the question of a converse for every unitary are due to Berta, Cheng and Yao~\cite{BCY}, as is the converse for state merging mentioned after Theorem~\ref{th:every}, and the one-shot converse~\cite[Theorem~5]{BCY}, whose proof holds for each unitary and is close to Lemma~\ref{lem:heavy}. The trace inequality behind the upper bounds is due to Cheng, Gao, Hirche, Huang and Liu~\cite{CGHHL}. Additivity and differentiability of the optimized divergence are results of Hayashi and Tomamichel~\cite{HT}, and the additivity of the conditional entropy in Section~\ref{sec:strong} is due to Rubboli, Goodarzi and Tomamichel~\cite{RGT}. The variational argument for the converse of recovery follows the earlier study~\cite{ShP}. Sessions of Claude Sonnet 5.6 (Anthropic), working in Claude Code, read the proofs, compared the results with the literature, in particular with~\cite{BCRT,LL}, and revised the introduction, the open problems and the references. A later session of Claude Sonnet 5.6 proved and wrote Lemma~\ref{lem:heavy} and Theorem~\ref{th:every}, starting from the observation of an earlier one that a step of the lower bound holds for every unitary. A further Claude Sonnet 5.6 session then re-derived that lemma and theorem and found no failing step. The results cited from other authors are theirs. No mathematician or physicist has checked the proofs, and no proof assistant was used. The author set the research direction, proposed relating the probability and entropy results in Math Brain, directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\clearpage\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ADHW} A. Abeyesinghe, I. Devetak, P. Hayden and A. Winter. The mother of all protocols: restructuring quantum information's family tree. \emph{Proc. R. Soc. A} 465 (2009), 2537--2563. \arx{quant-ph/0606225}.
+\bibitem{ADJ} A. Anshu, V. K. Devabathini and R. Jain. Quantum communication using coherent rejection sampling. \emph{Phys. Rev. Lett.} 119 (2017), 120506. \arx{1410.3031}.
+\bibitem{BK} H. Barnum and E. Knill. Reversing quantum dynamics with near-optimal quantum and classical fidelity. \emph{J. Math. Phys.} 43 (2002), 2097--2106. Erratum, \emph{J. Math. Phys.} 67 (2026), 059901.
+\bibitem{PTM} M. Bastani Parizi, E. Telatar and N. Merhav. Exact random coding secrecy exponents for the wiretap channel. \emph{IEEE Trans. Inform. Theory} 63 (2017), 509--531. \arx{1601.04276}.
+\bibitem{BCRT} M. Berta, H.-C. Cheng, R. Rubboli and M. Tomamichel. Strong converse exponent of quantum state merging. \arx{2608.27202v1}, 2026.
+\bibitem{BCY} M. Berta, H.-C. Cheng and Y. Yao. Tight any-shot quantum decoupling. \arx{2602.17430v2}, 2026.
+\bibitem{CGHHL} H.-C. Cheng, L. Gao, C. Hirche, H.-W. Huang and P.-C. Liu. Sharp estimates of quantum covering problems via a novel trace inequality. \arx{2507.07961}, 2025.
+\bibitem{CGLQ} H.-C. Cheng, L. Gao, S.-B. Li and H. Qiu. Exponential analysis for trace-distance errors in quantum information theory. \arx{2611.34468}, 2026.
+\bibitem{CS} B. Collins and P. \'Sniady. Integration with respect to the Haar measure on unitary, orthogonal and symplectic group. \emph{Comm. Math. Phys.} 264 (2006), 773--795. \arx{math-ph/0402073}.
+\bibitem{DC} H. Duminil-Copin, M. Gagnebin, M. Harel, I. Manolescu and V. Tassion. Discontinuity of the phase transition for the planar random-cluster and Potts models with $q>4$. \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} 54 (2021), 1363--1413. \arx{1611.09877}.
+\bibitem{Du} F. Dupuis. Privacy amplification and decoupling without smoothing. \emph{IEEE Trans. Inform. Theory} 69 (2023), 7784--7792. \arx{2105.05342}.
+\bibitem{DBWR} F. Dupuis, M. Berta, J. Wullschleger and R. Renner. One-shot decoupling. \emph{Comm. Math. Phys.} 328 (2014), 251--284. \arx{1012.6044}.
+\bibitem{GBT} I. George, M. Berta and M. Tomamichel. R\'enyi quantum conditional mutual information. \arx{2612.34883v1}, 2026.
+\bibitem{Grimmett} G. Grimmett. \emph{The Random-Cluster Model}. Springer, 2006, Chapters 1 and 4.
+\bibitem{HOW} M. Horodecki, J. Oppenheim and A. Winter. Quantum state merging and negative information. \emph{Comm. Math. Phys.} 269 (2007), 107--136. \arx{quant-ph/0512247}.
+\bibitem{HP} P. Hayden and J. Preskill. Black holes as mirrors: quantum information in random subsystems. \emph{JHEP} 09 (2007), 120. \arx{0708.4025}.
+\bibitem{HT} M. Hayashi and M. Tomamichel. Correlation detection and an operational interpretation of the R\'enyi mutual information. \emph{J. Math. Phys.} 57 (2016), 102201. \arx{1408.6894}.
+\bibitem{LL} S.-B. Li and K. Li. Strong converse exponents of quantum convex splitting and related tasks. \arx{2612.38882v1}, 2026.
+\bibitem{LY} K. Li and Y. Yao. Reliability function of quantum information decoupling via the sandwiched R\'enyi divergence. \emph{Comm. Math. Phys.} 405 (2024), 160. \arx{2111.06343}.
+\bibitem{LYsc} K. Li and Y. Yao. Operational interpretation of the sandwiched R\'enyi divergence of order $1/2$ to $1$ as strong converse exponents. \emph{Comm. Math. Phys.} 405 (2024), 22. \arx{2209.00554}.
+\bibitem{MM} E. S. Meckes and M. W. Meckes. Spectral measures of powers of random matrices. \emph{Electron. Commun. Probab.} 18 (2013), no.~78. \arx{1210.2681}.
+\bibitem{RGT} R. Rubboli, M. M. Goodarzi and M. Tomamichel. Quantum conditional entropies from convex trace functionals. \emph{Comm. Math. Phys.} 407 (2026), 180. \arx{2410.21976}.
+\bibitem{MathBrain} Y. Shmalo. Math Brain, a research collection. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{BrainFramework} Y. Shmalo. The Brain framework. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{ShP} Y. Shmalo. Quantum recovery, entanglement distillation and the pressure of a spin system. Preprint, 2026. \url{https://github.com/yspennstate/quantum-recovery-and-spin-pressure}.
+\bibitem{SGG} P. Shteyner, R. Gangwar and G. Gour. Exact $\chi^2$ identities for quantum decoupling and convex splitting. \arx{2612.23159}, 2026.
+\bibitem{SW} V. Singh and M. M. Wilde. The strong converse exponent of quantum state redistribution. Hexagon preprint hexagon:2612.04963v1, 2026. \url{https://hexagonmath.org/2612.04963v1}.
+\bibitem{Sion} M. Sion. On general minimax theorems. \emph{Pacific J. Math.} 8 (1958), 171--176.
+\bibitem{Watrous} J. Watrous. \emph{The Theory of Quantum Information}. Cambridge University Press, 2018.
+\bibitem{Yam} H. Yamasaki. Quantum information decoupling beyond finite dimensions. \arx{2607.26123v1}, 2026.
+\bibitem{YaoSC} Y. Yao. Strong converse exponent of quantum information decoupling. \arx{2612.39191v1}, 2026.
+\bibitem{Zhu} H. Zhu. Multiqubit Clifford groups are unitary 3-designs. \emph{Phys. Rev. A} 96 (2017), 062336. \arx{1510.02619}.
+\end{thebibliography}
+\clearpage
+\section*{Notation}
+Section numbers and first definitions are linked. The diary experiment uses its own dimension conventions from Section~\ref{sec:hp} onward.
+\begin{center}\small\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{.205\linewidth}p{.455\linewidth}p{.064\linewidth}p{.19\linewidth}@{}}
+\toprule
+Symbol & Meaning & Sec. & First definition\\
+\midrule
+$f,P^2,D$ & Root fidelity, squared purified distance and relative entropy & \ref{intro}& Def.~\ref{def:info}\\
+$\tQ_\alpha,\tD_\alpha$ & Sandwiched trace power and divergence & \ref{intro} & \eqref{sand}\\
+$N,c_n,k_n$ & Input dimension per copy and dimensions retained and discarded & \ref{intro}& Def.~\ref{def:exp}\\
+$\omega_U,\xi_n$ & Output and prescribed product target & \ref{intro}& Def.~\ref{def:exp}\\
+$r,\err(r)$ & Discard rate and error exponent & \ref{intro}& Thm.~\ref{th:reliability}\\
+$\theta_i,L_i,R$ & Conditional block, its scale and clipped mass & \ref{sec:one}& Def.~\ref{def:clip}\\
+$h_*$ & Mass of the large eigenvalues & \ref{sec:one}& \eqref{eq:heavy}\\
+$h,X,Y,\tau$ & Centered input, scaled output, its centered part and normalized trace & \ref{sec:one}& \eqref{eq:momentdefs}\\
+$\Lambda(s)$ & Limiting scaled log moment & \ref{sec:rates}& Lemma~\ref{tilt}\\
+$r_{\rm c},D_{\max}$ & Critical rate and largest R\'enyi divergence & \ref{sec:every}& \eqref{eq:rc}\\
+$B(u),J(q)$ & Variational norm and exponent of squared fidelity & \ref{sec:strong}& Def.~\ref{def:strong}\\
+$\Omega,\Xi,w_i$ & Split state, target and position law & \ref{sec:split}& Def.~\ref{def:split}\\
+$R_0,\nu,I_\alpha$ & Uniform rate, bias law and R\'enyi information & \ref{sec:split}& Def.~\ref{def:split}, Thm.~\ref{th:split}\\
+$T_i,S$ & Bounded observables and weighted clipped mass & \ref{sec:split}& \eqref{eq:splitwitness}\\
+$d,b,c,r$ & Diary, old system, remnant and radiation dimensions & \ref{sec:hp}& Def.~\ref{def:hp}\\
+$\lambda,L$ & Schmidt probabilities and scale $dc/r$ & \ref{sec:hp}& Def.~\ref{def:hp}\\
+$F_B,F_W,F_\diamond$ & Bell, worst-case and diamond scores & \ref{sec:hp}& Def.~\ref{def:hp}\\
+$\mathcal R,D$ & Recovery error scale and sharp equivalent & \ref{sec:hp}& Def.~\ref{def:hpRates}\\
+$S,H,X_w,Y_w$ & Reshaped unitary, weighted array, Gram matrix and fluctuation & \ref{sec:hp}& Def.~\ref{def:hpGram}\\
+$b_X,Q,\Delta$ & Variational bound, remnant factor and distance & \ref{sec:hpconverse}& \eqref{eq:hpdual}, \eqref{eq:hpdistance}\\
+$p,K_\beta$ & Pressure and normalized pressure difference & \ref{sec:pressure}& Def.~\ref{def:spin}\\
+$x,J_\beta$ & Rate of $L$ and failure exponent per site & \ref{sec:pressure}& Thm.~\ref{th:spin}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
+
